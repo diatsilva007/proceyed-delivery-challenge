@@ -1,0 +1,282 @@
+import { useMemo, useState } from 'react'
+import {
+  ArrowRight,
+  Clock3,
+  Search,
+  ShoppingBag,
+  UtensilsCrossed,
+} from 'lucide-react'
+import { products } from './data/products.js'
+import OrderSummary from './components/OrderSummary.jsx'
+import ProductCard from './components/ProductCard.jsx'
+import './App.css'
+
+const categories = [
+  'Todos',
+  ...new Set(products.map((product) => product.category)),
+]
+
+const currency = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+})
+
+function App() {
+  const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('Todos')
+  const [cart, setCart] = useState({})
+  const [announcement, setAnnouncement] = useState('')
+
+  const filteredProducts = useMemo(() => {
+    const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR')
+
+    return products.filter((product) => {
+      const matchesSearch = product.name
+        .toLocaleLowerCase('pt-BR')
+        .includes(normalizedSearch)
+      const matchesCategory =
+        selectedCategory === 'Todos' || product.category === selectedCategory
+
+      return matchesSearch && matchesCategory
+    })
+  }, [search, selectedCategory])
+
+  const cartItems = useMemo(
+    () =>
+      products
+        .filter((product) => cart[product.id])
+        .map((product) => ({ ...product, quantity: cart[product.id] })),
+    [cart],
+  )
+
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
+  const cartTotal = cartItems.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  )
+
+  function addToCart(product) {
+    setCart((currentCart) => ({
+      ...currentCart,
+      [product.id]: (currentCart[product.id] ?? 0) + 1,
+    }))
+    setAnnouncement(`${product.name} adicionado ao seu pedido.`)
+  }
+
+  function decreaseQuantity(product) {
+    setCart((currentCart) => {
+      const nextCart = { ...currentCart }
+      const nextQuantity = (nextCart[product.id] ?? 0) - 1
+
+      if (nextQuantity <= 0) {
+        delete nextCart[product.id]
+      } else {
+        nextCart[product.id] = nextQuantity
+      }
+
+      return nextCart
+    })
+    setAnnouncement(`Quantidade de ${product.name} atualizada.`)
+  }
+
+  function removeFromCart(product) {
+    setCart((currentCart) => {
+      const nextCart = { ...currentCart }
+      delete nextCart[product.id]
+      return nextCart
+    })
+    setAnnouncement(`${product.name} removido do seu pedido.`)
+  }
+
+  function clearFilters() {
+    setSearch('')
+    setSelectedCategory('Todos')
+  }
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#conteudo">
+        Ir para o conteúdo
+      </a>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#inicio" aria-label="Início">
+            <span className="brand-mark" aria-hidden="true">
+              <UtensilsCrossed size={21} strokeWidth={2.2} />
+            </span>
+            <span className="brand-copy">
+              <strong>Cardápio digital</strong>
+              <span>Demonstração de delivery</span>
+            </span>
+          </a>
+
+          <nav className="main-nav" aria-label="Navegação principal">
+            <a className="nav-link nav-link-active" href="#cardapio">
+              Cardápio
+            </a>
+            <a className="nav-link" href="#pedido">
+              Seu pedido
+            </a>
+          </nav>
+
+          <a
+            className="header-cart-link"
+            href="#pedido"
+            aria-label={`${cartCount} ${cartCount === 1 ? 'item' : 'itens'} no seu pedido`}
+          >
+            <ShoppingBag size={18} aria-hidden="true" />
+            <span>Meu pedido</span>
+            <span className="cart-count" aria-label={`${cartCount} itens`}>
+              {cartCount}
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="conteudo">
+        <section className="hero-section" id="inicio">
+          <div className="hero-copy">
+            <span className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
+                demonstração da experiência de delivery
+            </span>
+            <h1>
+              Seu próximo
+              <br />
+              <span>pedido favorito.</span>
+            </h1>
+            <p>
+              Explore o cardápio, filtre as opções e monte um pedido de
+              demonstração.
+            </p>
+            <a className="hero-cta" href="#cardapio">
+              Ver cardápio <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="hero-note" aria-label="Informações de demonstração">
+            <span className="hero-note-icon" aria-hidden="true">
+              <Clock3 size={19} />
+            </span>
+            <span>
+              <strong>Conteúdo demonstrativo</strong>
+              <small>Produtos, valores e status fictícios</small>
+            </span>
+          </div>
+          <span className="hero-decoration hero-decoration-one" aria-hidden="true" />
+          <span className="hero-decoration hero-decoration-two" aria-hidden="true" />
+        </section>
+
+        <section className="menu-section" id="cardapio">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">feito para hoje</span>
+              <h2>O que vai ser?</h2>
+            </div>
+            <p>Escolhas gostosas para deixar seu dia melhor.</p>
+          </div>
+
+          <div className="menu-toolbar">
+            <div
+              className="category-list"
+              role="group"
+              aria-label="Categorias do cardápio"
+            >
+              {categories.map((category) => (
+                <button
+                  className={`category-chip${selectedCategory === category ? ' category-chip-active' : ''}`}
+                  key={category}
+                  type="button"
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <label className="search-field">
+              <Search size={18} aria-hidden="true" />
+              <span className="visually-hidden">Buscar no cardápio</span>
+              <input
+                type="search"
+                placeholder="Buscar um prato..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </label>
+          </div>
+
+          <div className="content-layout">
+            <div className="product-area">
+              <div className="results-heading">
+                <h3>
+                  {selectedCategory === 'Todos'
+                    ? 'Nossos favoritos'
+                    : selectedCategory}
+                </h3>
+                <span>
+                  {filteredProducts.length}{' '}
+                  {filteredProducts.length === 1 ? 'opção' : 'opções'}
+                </span>
+              </div>
+
+              {filteredProducts.length > 0 ? (
+                <div className="product-grid">
+                  {filteredProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onAdd={addToCart}
+                      formatCurrency={currency.format}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-search">
+                  <span className="empty-search-icon" aria-hidden="true">
+                    <Search size={22} />
+                  </span>
+                  <h3>Nenhum prato encontrado</h3>
+                  <p>
+                    Tente buscar por outro nome ou escolha uma categoria
+                    diferente.
+                  </p>
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={clearFilters}
+                  >
+                    Limpar busca e filtros
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <OrderSummary
+              items={cartItems}
+              itemCount={cartCount}
+              total={cartTotal}
+              onIncrease={addToCart}
+              onDecrease={decreaseQuantity}
+              onRemove={removeFromCart}
+              formatCurrency={currency.format}
+            />
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <span>Uma experiência de cardápio em desenvolvimento.</span>
+        <span>Dados e imagens de demonstração.</span>
+      </footer>
+
+      <p className="visually-hidden" role="status" aria-live="polite">
+        {announcement}
+      </p>
+    </div>
+  )
+}
+
+export default App

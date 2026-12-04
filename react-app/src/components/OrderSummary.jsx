@@ -1,0 +1,110 @@
+import {
+  ArrowRight,
+  MapPin,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+} from 'lucide-react'
+
+function OrderSummary({
+  items,
+  itemCount,
+  total,
+  onIncrease,
+  onDecrease,
+  onRemove,
+  formatCurrency,
+}) {
+  return (
+    <aside className="order-card" id="pedido" aria-labelledby="order-title">
+      <div className="order-heading">
+        <div>
+          <span className="section-kicker">só falta escolher</span>
+          <h3 id="order-title">Seu pedido</h3>
+        </div>
+        <span className="order-count">{itemCount}</span>
+      </div>
+
+      {items.length > 0 ? (
+        <>
+          <ul className="cart-list">
+            {items.map((item) => (
+              <li className="cart-item" key={item.id}>
+                <div className="cart-item-copy">
+                  <strong>{item.name}</strong>
+                  <span>{formatCurrency(item.price)}</span>
+                  <div
+                    className="quantity-control"
+                    role="group"
+                    aria-label={`Quantidade de ${item.name}`}
+                  >
+                    <button
+                      type="button"
+                      aria-label={`Diminuir ${item.name}`}
+                      onClick={() => onDecrease(item)}
+                    >
+                      <Minus size={13} aria-hidden="true" />
+                    </button>
+                    <span aria-live="polite">{item.quantity}</span>
+                    <button
+                      type="button"
+                      aria-label={`Aumentar ${item.name}`}
+                      onClick={() => onIncrease(item)}
+                    >
+                      <Plus size={13} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+                <div className="cart-item-end">
+                  <strong>
+                    {formatCurrency(item.price * item.quantity)}
+                  </strong>
+                  <button
+                    className="remove-item"
+                    type="button"
+                    aria-label={`Remover ${item.name} do pedido`}
+                    onClick={() => onRemove(item)}
+                  >
+                    <Trash2 size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="order-total">
+            <span>Total dos itens</span>
+            <strong>{formatCurrency(total)}</strong>
+          </div>
+          <button className="checkout-button" type="button" disabled>
+            Finalização em breve
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+          <p className="demo-note">
+            Demonstração: a finalização do pedido será adicionada na próxima
+            etapa.
+          </p>
+        </>
+      ) : (
+        <div className="empty-cart">
+          <span className="empty-cart-icon" aria-hidden="true">
+            <ShoppingBag size={22} />
+          </span>
+          <strong>Seu pedido está vazio</strong>
+          <p>Adicione algo gostoso para começar.</p>
+          <a href="#cardapio">
+            Explorar cardápio <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      )}
+
+      <div className="delivery-note">
+        <MapPin size={16} aria-hidden="true" />
+        <span>Endereço e entrega serão definidos na finalização.</span>
+      </div>
+    </aside>
+  )
+}
+
+export default OrderSummary
