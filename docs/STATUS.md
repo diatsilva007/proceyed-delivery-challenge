@@ -34,13 +34,19 @@ cada etapa. A especificação oficial permanece em
 - [x] Cardápio independente em HTML, CSS e JavaScript, com busca, categorias,
   disponibilidade e carrinho em memória.
 - [x] README inicial na raiz com instruções para executar os dois projetos.
+- [x] React: feedback visual do carrinho, identificação dos botões por produto,
+  aviso de imagem indisponível e melhorias de legibilidade e retorno do foco.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Validar acessibilidade, fluxos completos e responsividade após as próximas
-  implementações.
+- [ ] Implementar detalhes do produto com seleção de quantidade, requisito
+  recomendado (Should) no PDF.
+- [ ] Avaliar a aderência dos mocks ao contrato de endpoints do PDF; não há
+  integração com uma API real.
+- [ ] Continuar a revisão de acessibilidade, incluindo leitor de tela, e validar
+  fluxos e responsividade após as próximas implementações.
 - [ ] Completar o README de entrega, conferir créditos das imagens e adicionar
   screenshots.
 - [ ] Preparar o versionamento Git e a entrega conforme orientação do
@@ -48,9 +54,9 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Revisar os fluxos completos dos dois projetos, acessibilidade e requisitos do
-desafio. A persistência do carrinho é uma melhoria opcional a avaliar depois dos
-requisitos obrigatórios.
+Planejar a visualização de detalhes do produto com seleção de quantidade e
+avaliar o contrato descrito no PDF. A persistência do carrinho é uma melhoria
+opcional a avaliar depois dos requisitos obrigatórios.
 
 ## Validações registradas
 
@@ -72,6 +78,15 @@ requisitos obrigatórios.
   cálculos, teclado e estados de falha de dados/imagem verificados no navegador.
 - Cardápio independente — sem overflow horizontal observado em 360, 768 e
   1366 px; sintaxe JavaScript verificada.
+- React — testes do serviço mock (4), lint e build passaram após os ajustes.
+- React — busca sem resultados e limpeza, validação, confirmação e histórico
+  após recarga verificados no navegador com dados fictícios em origem separada.
+- React — feedback do carrinho, retorno do foco ao cancelar, remover ou diminuir
+  o último item, e ao fechar comprovantes verificados; redução também testada
+  com Enter. Falha de imagem simulada manteve o produto utilizável.
+- React — sem overflow horizontal observado em 360, 768 e 1366 px com item no
+  carrinho. As cores de texto secundário e destaque têm contraste calculado de
+  aproximadamente 7,01:1 e 5,95:1 sobre branco, respectivamente.
 
 ## Como manter este status
 
