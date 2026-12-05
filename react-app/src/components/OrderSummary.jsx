@@ -17,16 +17,21 @@ function OrderSummary({
   formatCurrency,
   onCheckout,
   submitting,
+  announcement,
+  headingRef,
+  checkoutButtonRef,
 }) {
   return (
     <aside className="order-card" id="pedido" aria-labelledby="order-title">
       <div className="order-heading">
         <div>
           <span className="section-kicker">só falta escolher</span>
-          <h3 id="order-title">Seu pedido</h3>
+          <h3 id="order-title" ref={headingRef} tabIndex={-1}>Seu pedido</h3>
         </div>
         <span className="order-count">{itemCount}</span>
       </div>
+
+      <p className="cart-feedback" role="status">{announcement}</p>
 
       {items.length > 0 ? (
         <>
@@ -45,7 +50,12 @@ function OrderSummary({
                       type="button"
                       aria-label={`Diminuir ${item.name}`}
                       disabled={submitting}
-                      onClick={() => onDecrease(item)}
+                      onClick={(event) => {
+                        if (item.quantity === 1 && document.activeElement === event.currentTarget) {
+                          headingRef.current?.focus()
+                        }
+                        onDecrease(item)
+                      }}
                     >
                       <Minus size={13} aria-hidden="true" />
                     </button>
@@ -69,7 +79,12 @@ function OrderSummary({
                     type="button"
                     aria-label={`Remover ${item.name} do pedido`}
                     disabled={submitting}
-                    onClick={() => onRemove(item)}
+                    onClick={(event) => {
+                      if (document.activeElement === event.currentTarget) {
+                        headingRef.current?.focus()
+                      }
+                      onRemove(item)
+                    }}
                   >
                     <Trash2 size={15} aria-hidden="true" />
                   </button>
@@ -85,6 +100,7 @@ function OrderSummary({
           <button
             className="checkout-button"
             type="button"
+            ref={checkoutButtonRef}
             onClick={onCheckout}
             disabled={submitting}
           >
