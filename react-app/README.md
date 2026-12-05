@@ -1,5 +1,17 @@
 # React + Vite
 
+## Estado da demonstração
+
+O cardápio usa dados fictícios locais. A identificação do cliente e a
+confirmação são simuladas pelo serviço `src/services/orderService.js`: não há
+API, pagamento ou entrega real. Use apenas dados fictícios no formulário.
+O carrinho e o comprovante ficam somente em memória e são perdidos ao
+recarregar a página; o histórico persistente ainda não foi implementado.
+
+Para executar, use `npm install` e depois `npm run dev` na pasta `react-app`.
+Para verificar o código, execute `npm run lint` e `npm run build`.
+Para testar o serviço simulado, execute `node --test src/services/orderService.test.js`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
