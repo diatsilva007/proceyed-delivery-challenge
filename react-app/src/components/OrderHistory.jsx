@@ -23,7 +23,7 @@ function OrderHistory({ orders, error, formatCurrency, onOpen }) {
                 className="add-button history-button"
                 type="button"
                 aria-label={`Ver comprovante do pedido ${order.number}`}
-                onClick={() => onOpen(order)}
+                onClick={(event) => onOpen(order, event.currentTarget)}
               >
                 Ver comprovante
               </button>
