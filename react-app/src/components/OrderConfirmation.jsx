@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-function OrderConfirmation({ order, formatCurrency, onClose }) {
+function OrderConfirmation({ order, formatCurrency, onClose, isNew }) {
   const headingRef = useRef(null)
 
   useEffect(() => {
@@ -9,9 +9,11 @@ function OrderConfirmation({ order, formatCurrency, onClose }) {
 
   return (
     <section className="checkout-section" aria-labelledby="confirmation-title">
-      <h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>Pedido simulado confirmado</h2>
+      <h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>
+        {isNew ? 'Pedido simulado confirmado' : 'Detalhes do pedido simulado'}
+      </h2>
       <p className="checkout-intro">
-        Nenhum pedido real foi enviado. Este comprovante permanece disponível apenas nesta página.
+        Nenhum pedido real foi enviado. O comprovante está salvo neste navegador.
       </p>
       <div className="checkout-review receipt">
         <h3>Comprovante de demonstração</h3>
