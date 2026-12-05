@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   Clock3,
@@ -11,7 +11,8 @@ import OrderSummary from './components/OrderSummary.jsx'
 import ProductCard from './components/ProductCard.jsx'
 import Checkout from './components/Checkout.jsx'
 import OrderConfirmation from './components/OrderConfirmation.jsx'
-import { createMockOrder } from './services/orderService.js'
+import OrderHistory from './components/OrderHistory.jsx'
+import { createMockOrder, listMockOrders, ORDERS_STORAGE_KEY } from './services/orderService.js'
 import './App.css'
 
 const categories = [
@@ -24,6 +25,15 @@ const currency = new Intl.NumberFormat('pt-BR', {
   currency: 'BRL',
 })
 
+function readHistory() {
+  try {
+    return { orders: listMockOrders(), error: '' }
+  } catch (error) {
+    console.error('Falha ao carregar o histórico simulado:', error)
+    return { orders: [], error: error.message }
+  }
+}
+
 function App() {
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('Todos')
@@ -33,7 +43,20 @@ function App() {
   const [submitting, setSubmitting] = useState(false)
   const [checkoutError, setCheckoutError] = useState('')
   const [confirmedOrder, setConfirmedOrder] = useState(null)
+  const [isNewOrder, setIsNewOrder] = useState(false)
+  const [history, setHistory] = useState(readHistory)
   const submittingRef = useRef(false)
+
+  useEffect(() => {
+    function handleStorageChange(event) {
+      if (event.key === ORDERS_STORAGE_KEY || event.key === null) {
+        setHistory(readHistory())
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [])
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR')
@@ -108,14 +131,17 @@ function App() {
     setSubmitting(true)
     setCheckoutError('')
     try {
-      const order = await createMockOrder(customer, cartItems)
+      const { order, orders } = await createMockOrder(customer, cartItems)
+      setHistory({ orders, error: '' })
+      setIsNewOrder(true)
       setConfirmedOrder(order)
       setCart({})
       setCheckoutOpen(false)
       setAnnouncement('Pedido simulado confirmado.')
     } catch (error) {
       console.error('Falha ao confirmar o pedido simulado:', error)
-      setCheckoutError('Não foi possível confirmar o pedido. Revise o carrinho e tente novamente.')
+      setCheckoutError('Não foi possível confirmar o pedido. Revise o carrinho e o armazenamento do navegador e tente novamente.')
+      setHistory(readHistory())
     } finally {
       submittingRef.current = false
       setSubmitting(false)
@@ -149,6 +175,7 @@ function App() {
             </a>
           </nav>
 
+          <a className="header-history-link" href="#historico">Histórico</a>
           <a
             className="header-cart-link"
             href="#pedido"
@@ -315,11 +342,22 @@ function App() {
         )}
         {confirmedOrder && (
           <OrderConfirmation
+            key={confirmedOrder.number}
             order={confirmedOrder}
             formatCurrency={currency.format}
+            isNew={isNewOrder}
             onClose={() => setConfirmedOrder(null)}
           />
         )}
+        <OrderHistory
+          orders={history.orders}
+          error={history.error}
+          formatCurrency={currency.format}
+          onOpen={(order) => {
+            setIsNewOrder(false)
+            setConfirmedOrder(order)
+          }}
+        />
       </main>
 
       <footer className="site-footer">
