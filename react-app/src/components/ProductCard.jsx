@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 
-function ProductCard({ product, quantity, onAdd, formatCurrency, disabled }) {
+function ProductCard({ product, quantity, onAdd, onOpenDetails, formatCurrency, disabled }) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
@@ -34,16 +34,26 @@ function ProductCard({ product, quantity, onAdd, formatCurrency, disabled }) {
           </strong>
         </div>
         <p>{product.description}</p>
-        <button
-          className="add-button"
-          type="button"
-          aria-label={`${product.available ? 'Adicionar' : 'Indisponível'} ${product.name}`}
-          disabled={!product.available || disabled}
-          onClick={() => onAdd(product)}
-        >
-          <Plus size={16} aria-hidden="true" />
-          {product.available ? 'Adicionar' : 'Indisponível'}
-        </button>
+        <div className="product-actions">
+          <button
+            className="add-button"
+            type="button"
+            aria-label={`${product.available ? 'Adicionar' : 'Indisponível'} ${product.name}`}
+            disabled={!product.available || disabled}
+            onClick={() => onAdd(product)}
+          >
+            <Plus size={16} aria-hidden="true" />
+            {product.available ? 'Adicionar' : 'Indisponível'}
+          </button>
+          <button
+            className="text-button product-details-button"
+            type="button"
+            aria-label={`Ver detalhes de ${product.name}`}
+            onClick={(event) => onOpenDetails(product, event.currentTarget)}
+          >
+            Detalhes
+          </button>
+        </div>
         {quantity > 0 && (
           <span className="product-cart-quantity">No pedido: {quantity}</span>
         )}
