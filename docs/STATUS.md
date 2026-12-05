@@ -36,13 +36,13 @@ cada etapa. A especificação oficial permanece em
 - [x] README inicial na raiz com instruções para executar os dois projetos.
 - [x] React: feedback visual do carrinho, identificação dos botões por produto,
   aviso de imagem indisponível e melhorias de legibilidade e retorno do foco.
+- [x] Detalhes dos produtos com seleção de quantidade inteira, preço atualizado,
+  bloqueio de indisponíveis e fechamento acessível por teclado.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Implementar detalhes do produto com seleção de quantidade, requisito
-  recomendado (Should) no PDF.
 - [ ] Avaliar a aderência dos mocks ao contrato de endpoints do PDF; não há
   integração com uma API real.
 - [ ] Continuar a revisão de acessibilidade, incluindo leitor de tela, e validar
@@ -54,9 +54,9 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Planejar a visualização de detalhes do produto com seleção de quantidade e
-avaliar o contrato descrito no PDF. A persistência do carrinho é uma melhoria
-opcional a avaliar depois dos requisitos obrigatórios.
+Avaliar o contrato de endpoints descrito no PDF e continuar a revisão de
+acessibilidade dos fluxos. A persistência do carrinho é uma melhoria opcional a
+avaliar depois dos requisitos obrigatórios.
 
 ## Validações registradas
 
@@ -87,6 +87,11 @@ opcional a avaliar depois dos requisitos obrigatórios.
 - React — sem overflow horizontal observado em 360, 768 e 1366 px com item no
   carrinho. As cores de texto secundário e destaque têm contraste calculado de
   aproximadamente 7,01:1 e 5,95:1 sobre branco, respectivamente.
+- Detalhes de produto — adição de 2 unidades, subtotal, produto indisponível,
+  fechamento por Escape e retorno do foco verificados no Chromium. A janela e a
+  página permaneceram sem overflow em 360, 768 e 1366 px.
+- `node --test src/services/orderService.test.js`, `npm run lint` e
+  `npm run build` — passaram após os detalhes de produto.
 
 ## Como manter este status
 
