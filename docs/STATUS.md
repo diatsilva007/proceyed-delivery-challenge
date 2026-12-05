@@ -10,6 +10,7 @@ cada etapa. A especificação oficial permanece em
 - [x] Projeto React em `react-app/` e cardápio independente planejado em
   `menu-html-js/`.
 - [x] Usar mocks temporários enquanto a API REST não for disponibilizada.
+- [x] Guardar pedidos simulados em LocalStorage, somente com dados fictícios.
 - [ ] Nome comercial e identidade final ainda não definidos.
 
 ## Concluído
@@ -28,13 +29,13 @@ cada etapa. A especificação oficial permanece em
 - [x] Validação de lint/build e teste manual da interface em 360, 768 e 1366 px.
 - [x] Remoção de imagens e ícones não utilizados do template Vite.
 - [x] Identificação do cliente com validação e confirmação de pedido simulada.
-- [x] Comprovante temporário após confirmação; carrinho preservado em falha.
+- [x] Histórico e comprovantes simulados persistidos localmente; preços registrados
+  no pedido e carrinho preservado em falha de gravação.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
-- [ ] Implementar histórico persistente e acesso posterior aos comprovantes.
-- [ ] Decidir e implementar persistência demonstrativa local, se necessária.
+- [ ] Avaliar persistência do carrinho, que continua apenas em memória.
 - [ ] Construir o cardápio independente em HTML, CSS e JavaScript.
 - [ ] Validar acessibilidade, fluxos completos e responsividade após as próximas
   implementações.
@@ -44,9 +45,8 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Definir a persistência local demonstrativa e implementar o histórico de pedidos,
-incluindo acesso aos comprovantes. O carrinho e o comprovante atuais existem
-apenas em memória e são perdidos ao recarregar a página.
+Construir o cardápio independente em HTML, CSS e JavaScript, mantendo-o
+separado da aplicação React. Antes, avaliar a persistência do carrinho.
 
 ## Validações registradas
 
@@ -60,6 +60,10 @@ apenas em memória e são perdidos ao recarregar a página.
   falha simulada preservou carrinho e formulário, e sucesso exibiu comprovante.
 - `node --test src/services/orderService.test.js` — passou para o serviço mock.
 - `npm run lint` e `npm run build` — passaram após a finalização simulada.
+- Histórico — pedidos e comprovantes verificados após recarregar; falha de
+  gravação preservou o carrinho e os dados preenchidos.
+- Histórico — sem overflow horizontal observado em 360, 768 e 1366 px.
+- Testes do serviço mock, lint e build passaram após a persistência local.
 
 ## Como manter este status
 
