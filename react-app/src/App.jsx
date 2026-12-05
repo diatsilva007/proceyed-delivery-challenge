@@ -9,6 +9,7 @@ import {
 import { products } from './data/products.js'
 import OrderSummary from './components/OrderSummary.jsx'
 import ProductCard from './components/ProductCard.jsx'
+import ProductDetails from './components/ProductDetails.jsx'
 import Checkout from './components/Checkout.jsx'
 import OrderConfirmation from './components/OrderConfirmation.jsx'
 import OrderHistory from './components/OrderHistory.jsx'
@@ -43,12 +44,14 @@ function App() {
   const [submitting, setSubmitting] = useState(false)
   const [checkoutError, setCheckoutError] = useState('')
   const [confirmedOrder, setConfirmedOrder] = useState(null)
+  const [selectedProduct, setSelectedProduct] = useState(null)
   const [isNewOrder, setIsNewOrder] = useState(false)
   const [history, setHistory] = useState(readHistory)
   const submittingRef = useRef(false)
   const orderHeadingRef = useRef(null)
   const checkoutButtonRef = useRef(null)
   const receiptTriggerRef = useRef(null)
+  const productTriggerRef = useRef(null)
 
   useEffect(() => {
     function handleStorageChange(event) {
@@ -89,12 +92,12 @@ function App() {
     0,
   )
 
-  function addToCart(product) {
+  function addToCart(product, quantity = 1) {
     setCart((currentCart) => ({
       ...currentCart,
-      [product.id]: (currentCart[product.id] ?? 0) + 1,
+      [product.id]: (currentCart[product.id] ?? 0) + quantity,
     }))
-    setAnnouncement(`${product.name} adicionado. No pedido: ${(cart[product.id] ?? 0) + 1}.`)
+    setAnnouncement(`${product.name} adicionado. No pedido: ${(cart[product.id] ?? 0) + quantity}.`)
   }
 
   function decreaseQuantity(product) {
@@ -289,6 +292,10 @@ function App() {
                       product={product}
                       quantity={cart[product.id] ?? 0}
                       onAdd={addToCart}
+                      onOpenDetails={(product, trigger) => {
+                        productTriggerRef.current = trigger
+                        setSelectedProduct(product)
+                      }}
                       formatCurrency={currency.format}
                       disabled={submitting}
                     />
@@ -336,6 +343,18 @@ function App() {
           </div>
         </section>
 
+        {selectedProduct && (
+          <ProductDetails
+            product={selectedProduct}
+            formatCurrency={currency.format}
+            disabled={submitting}
+            onAdd={addToCart}
+            onClose={() => {
+              setSelectedProduct(null)
+              requestAnimationFrame(() => productTriggerRef.current?.focus())
+            }}
+          />
+        )}
         {checkoutOpen && (
           <Checkout
             items={cartItems}
