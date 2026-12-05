@@ -7,8 +7,9 @@ e o andamento em [docs/STATUS.md](docs/STATUS.md).
 
 ## Projetos
 
-- `react-app/`: aplicação React com cardápio, carrinho, identificação,
-  confirmação, histórico e comprovante simulados.
+- `react-app/`: aplicação React com cardápio, detalhes dos produtos, seleção
+  de quantidade, carrinho, identificação, confirmação, histórico e comprovante
+  simulados.
 - `menu-html-js/`: cardápio independente com HTML, CSS e JavaScript puro,
   busca, categorias e carrinho. Não depende da aplicação React.
 
@@ -52,8 +53,6 @@ necessário instalar pacotes ou iniciar a aplicação React.
 - Uma integração REST real, configuração de URL da API e modo conectado ainda
   não foram implementados. A aderência do mock ao contrato de endpoints do PDF
   ainda precisa ser avaliada.
-- Uma visualização dedicada de detalhes do produto com seleção de quantidade
-  ainda não foi implementada.
 - As capturas de tela e a revisão final de acessibilidade permanecem pendentes.
 
 ## Apoio de IA
