@@ -27,14 +27,13 @@ cada etapa. A especificação oficial permanece em
   o total.
 - [x] Validação de lint/build e teste manual da interface em 360, 768 e 1366 px.
 - [x] Remoção de imagens e ícones não utilizados do template Vite.
+- [x] Identificação do cliente com validação e confirmação de pedido simulada.
+- [x] Comprovante temporário após confirmação; carrinho preservado em falha.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
-- [ ] Implementar identificação do cliente e validação dos campos obrigatórios.
-- [ ] Implementar finalização e confirmação de pedido usando mocks.
-- [ ] Tratar loading, erro e preservação do carrinho durante falha de envio.
-- [ ] Implementar histórico e detalhes/comprovante dos pedidos.
+- [ ] Implementar histórico persistente e acesso posterior aos comprovantes.
 - [ ] Decidir e implementar persistência demonstrativa local, se necessária.
 - [ ] Construir o cardápio independente em HTML, CSS e JavaScript.
 - [ ] Validar acessibilidade, fluxos completos e responsividade após as próximas
@@ -45,9 +44,9 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Implementar identificação do cliente e finalização do pedido usando serviços
-mock claramente identificados. Manter o carrinho em caso de falha e só confirmar
-o pedido quando a resposta simulada for positiva.
+Definir a persistência local demonstrativa e implementar o histórico de pedidos,
+incluindo acesso aos comprovantes. O carrinho e o comprovante atuais existem
+apenas em memória e são perdidos ao recarregar a página.
 
 ## Validações registradas
 
@@ -57,6 +56,10 @@ o pedido quando a resposta simulada for positiva.
   total verificados manualmente.
 - Larguras 360, 768 e 1366 px — sem overflow horizontal observado na primeira
   tela.
+- Finalização simulada — campos obrigatórios e e-mail inválido verificados;
+  falha simulada preservou carrinho e formulário, e sucesso exibiu comprovante.
+- `node --test src/services/orderService.test.js` — passou para o serviço mock.
+- `npm run lint` e `npm run build` — passaram após a finalização simulada.
 
 ## Como manter este status
 
