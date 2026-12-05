@@ -55,7 +55,8 @@ function Checkout({ items, total, formatCurrency, submitting, error, onSubmit, o
     <section className="checkout-section" aria-labelledby="checkout-title">
       <h2 id="checkout-title" ref={headingRef} tabIndex={-1}>Finalizar pedido</h2>
       <p className="checkout-intro">
-        Esta é uma simulação. Use somente dados fictícios; não haverá pagamento ou entrega.
+        Esta é uma simulação. Use somente dados fictícios: o pedido ficará salvo
+        neste navegador, sem pagamento ou entrega real.
       </p>
       <div className="checkout-layout">
         <form className="checkout-form" onSubmit={handleSubmit} noValidate>
