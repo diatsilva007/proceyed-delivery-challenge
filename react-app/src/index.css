@@ -13,10 +13,10 @@
   --color-page: #fffdfa;
   --color-white: #ffffff;
   --color-ink: #29231f;
-  --color-muted: #81776e;
+  --color-muted: #62574f;
   --color-line: #eee8e2;
   --color-line-strong: #ded4ca;
-  --color-accent: #b35131;
+  --color-accent: #a64629;
   --color-accent-dark: #963f25;
   --color-accent-soft: #fbede6;
   --color-accent-border: #e8c5b6;
@@ -55,6 +55,11 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible {
   outline: 3px solid rgb(179 81 49 / 35%);
+  outline-offset: 3px;
+}
+
+#order-title:focus-visible {
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
