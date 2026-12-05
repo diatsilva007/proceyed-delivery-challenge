@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 
-function ProductCard({ product, onAdd, formatCurrency }) {
+function ProductCard({ product, onAdd, formatCurrency, disabled }) {
   return (
     <article
       className={`product-card${product.available ? '' : ' product-card-unavailable'}`}
@@ -29,7 +29,7 @@ function ProductCard({ product, onAdd, formatCurrency }) {
         <button
           className="add-button"
           type="button"
-          disabled={!product.available}
+          disabled={!product.available || disabled}
           onClick={() => onAdd(product)}
         >
           <Plus size={16} aria-hidden="true" />
