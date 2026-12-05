@@ -1,4 +1,5 @@
-import { products } from '../data/products.js'
+import { getMockProduct } from './productService.js'
+import { mockDelay } from './mockDelay.js'
 
 export const ORDERS_STORAGE_KEY = 'proceyed-demo-orders'
 
@@ -55,14 +56,19 @@ export function listMockOrders(storage) {
 }
 
 export async function createMockOrder(customer, cartItems, storage) {
-  await new Promise((resolve) => setTimeout(resolve, 400))
+  await mockDelay(250)
 
   if (cartItems.length === 0) {
     throw new Error('Seu carrinho está vazio. Adicione um produto para continuar.')
   }
 
-  const items = cartItems.map(({ id, quantity }) => {
-    const product = products.find((entry) => entry.id === id)
+  const items = await Promise.all(cartItems.map(async ({ id, quantity }) => {
+    let product
+    try {
+      product = await getMockProduct(id)
+    } catch {
+      throw new Error('Um produto do carrinho não foi encontrado. Revise seu pedido.')
+    }
 
     if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1) {
       throw new Error('Um produto está indisponível ou possui quantidade inválida. Revise seu carrinho.')
@@ -74,7 +80,7 @@ export async function createMockOrder(customer, cartItems, storage) {
       price: product.price,
       quantity,
     }
-  })
+  }))
 
   const order = {
     number: crypto.randomUUID(),
@@ -97,4 +103,15 @@ export async function createMockOrder(customer, cartItems, storage) {
   }
 
   return { order, orders }
+}
+
+export async function getMockOrder(id, storage) {
+  await mockDelay(50)
+  const order = listMockOrders(storage).find((entry) => entry.number === id)
+
+  if (!order) {
+    throw new Error('Pedido não encontrado no serviço simulado.')
+  }
+
+  return structuredClone(order)
 }
