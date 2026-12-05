@@ -26,6 +26,7 @@ cada etapa. A especificação oficial permanece em
 - [x] Carrinho em memória: adicionar, remover, alterar quantidades e calcular
   o total.
 - [x] Validação de lint/build e teste manual da interface em 360, 768 e 1366 px.
+- [x] Remoção de imagens e ícones não utilizados do template Vite.
 
 ## Pendente
 
