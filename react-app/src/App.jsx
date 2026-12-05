@@ -6,7 +6,6 @@ import {
   ShoppingBag,
   UtensilsCrossed,
 } from 'lucide-react'
-import { products } from './data/products.js'
 import OrderSummary from './components/OrderSummary.jsx'
 import ProductCard from './components/ProductCard.jsx'
 import ProductDetails from './components/ProductDetails.jsx'
@@ -14,12 +13,9 @@ import Checkout from './components/Checkout.jsx'
 import OrderConfirmation from './components/OrderConfirmation.jsx'
 import OrderHistory from './components/OrderHistory.jsx'
 import { createMockOrder, listMockOrders, ORDERS_STORAGE_KEY } from './services/orderService.js'
+import { createMockCustomer } from './services/customerService.js'
+import { listMockProducts } from './services/productService.js'
 import './App.css'
-
-const categories = [
-  'Todos',
-  ...new Set(products.map((product) => product.category)),
-]
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -38,6 +34,10 @@ function readHistory() {
 function App() {
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('Todos')
+  const [products, setProducts] = useState([])
+  const [productsLoading, setProductsLoading] = useState(true)
+  const [productsError, setProductsError] = useState('')
+  const [productsRequest, setProductsRequest] = useState(0)
   const [cart, setCart] = useState({})
   const [announcement, setAnnouncement] = useState('')
   const [checkoutOpen, setCheckoutOpen] = useState(false)
@@ -64,6 +64,36 @@ function App() {
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
+  useEffect(() => {
+    let active = true
+
+    async function loadProducts() {
+      setProductsLoading(true)
+      setProductsError('')
+      try {
+        const loadedProducts = await listMockProducts()
+        if (active) setProducts(loadedProducts)
+      } catch (error) {
+        console.error('Falha ao carregar os produtos simulados:', error)
+        if (active) {
+          setProductsError('Não foi possível carregar o cardápio. Tente novamente.')
+        }
+      } finally {
+        if (active) setProductsLoading(false)
+      }
+    }
+
+    loadProducts()
+    return () => {
+      active = false
+    }
+  }, [productsRequest])
+
+  const categories = useMemo(
+    () => ['Todos', ...new Set(products.map((product) => product.category))],
+    [products],
+  )
+
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR')
 
@@ -76,14 +106,14 @@ function App() {
 
       return matchesSearch && matchesCategory
     })
-  }, [search, selectedCategory])
+  }, [products, search, selectedCategory])
 
   const cartItems = useMemo(
     () =>
       products
         .filter((product) => cart[product.id])
         .map((product) => ({ ...product, quantity: cart[product.id] })),
-    [cart],
+    [cart, products],
   )
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
@@ -137,7 +167,8 @@ function App() {
     setSubmitting(true)
     setCheckoutError('')
     try {
-      const { order, orders } = await createMockOrder(customer, cartItems)
+      const savedCustomer = await createMockCustomer(customer)
+      const { order, orders } = await createMockOrder(savedCustomer, cartItems)
       setHistory({ orders, error: '' })
       setIsNewOrder(true)
       setConfirmedOrder(order)
@@ -284,7 +315,24 @@ function App() {
                 </span>
               </div>
 
-              {filteredProducts.length > 0 ? (
+              {productsLoading ? (
+                <div className="service-state" role="status">
+                  <span className="service-state-spinner" aria-hidden="true" />
+                  <p>Carregando o cardápio...</p>
+                </div>
+              ) : productsError ? (
+                <div className="service-state service-state-error" role="alert">
+                  <h3>Cardápio indisponível</h3>
+                  <p>{productsError}</p>
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => setProductsRequest((request) => request + 1)}
+                  >
+                    Tentar novamente
+                  </button>
+                </div>
+              ) : filteredProducts.length > 0 ? (
                 <div className="product-grid">
                   {filteredProducts.map((product) => (
                     <ProductCard
