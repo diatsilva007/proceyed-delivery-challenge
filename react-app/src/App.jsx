@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   Clock3,
@@ -9,6 +9,9 @@ import {
 import { products } from './data/products.js'
 import OrderSummary from './components/OrderSummary.jsx'
 import ProductCard from './components/ProductCard.jsx'
+import Checkout from './components/Checkout.jsx'
+import OrderConfirmation from './components/OrderConfirmation.jsx'
+import { createMockOrder } from './services/orderService.js'
 import './App.css'
 
 const categories = [
@@ -26,6 +29,11 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('Todos')
   const [cart, setCart] = useState({})
   const [announcement, setAnnouncement] = useState('')
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [checkoutError, setCheckoutError] = useState('')
+  const [confirmedOrder, setConfirmedOrder] = useState(null)
+  const submittingRef = useRef(false)
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR')
@@ -91,6 +99,27 @@ function App() {
   function clearFilters() {
     setSearch('')
     setSelectedCategory('Todos')
+  }
+
+  async function submitOrder(customer) {
+    if (submittingRef.current) return
+
+    submittingRef.current = true
+    setSubmitting(true)
+    setCheckoutError('')
+    try {
+      const order = await createMockOrder(customer, cartItems)
+      setConfirmedOrder(order)
+      setCart({})
+      setCheckoutOpen(false)
+      setAnnouncement('Pedido simulado confirmado.')
+    } catch (error) {
+      console.error('Falha ao confirmar o pedido simulado:', error)
+      setCheckoutError('Não foi possível confirmar o pedido. Revise o carrinho e tente novamente.')
+    } finally {
+      submittingRef.current = false
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -230,6 +259,7 @@ function App() {
                       product={product}
                       onAdd={addToCart}
                       formatCurrency={currency.format}
+                      disabled={submitting}
                     />
                   ))}
                 </div>
@@ -262,9 +292,34 @@ function App() {
               onDecrease={decreaseQuantity}
               onRemove={removeFromCart}
               formatCurrency={currency.format}
+              onCheckout={() => {
+                setConfirmedOrder(null)
+                setCheckoutError('')
+                setCheckoutOpen(true)
+              }}
+              submitting={submitting}
             />
           </div>
         </section>
+
+        {checkoutOpen && (
+          <Checkout
+            items={cartItems}
+            total={cartTotal}
+            formatCurrency={currency.format}
+            submitting={submitting}
+            error={checkoutError}
+            onSubmit={submitOrder}
+            onCancel={() => setCheckoutOpen(false)}
+          />
+        )}
+        {confirmedOrder && (
+          <OrderConfirmation
+            order={confirmedOrder}
+            formatCurrency={currency.format}
+            onClose={() => setConfirmedOrder(null)}
+          />
+        )}
       </main>
 
       <footer className="site-footer">
