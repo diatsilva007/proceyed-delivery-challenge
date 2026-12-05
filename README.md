@@ -51,8 +51,12 @@ necessário instalar pacotes ou iniciar a aplicação React.
   os créditos individuais e a adequação das imagens à entrega final ainda
   precisam ser conferidos.
 - Uma integração REST real, configuração de URL da API e modo conectado ainda
-  não foram implementados. A aderência do mock ao contrato de endpoints do PDF
-  ainda precisa ser avaliada.
+  não foram implementados. Os mocks estão organizados segundo os recursos do
+  PDF — clientes em `/api/clientes`, produtos em `/api/produtos` e pedidos em
+  `/api/pedidos` — mas não realizam requisições HTTP. Os serviços simulam atraso,
+  erros de recurso inexistente e validação final de produto e quantidade.
+- Clientes simulados ficam em memória durante a sessão. Uma cópia dos dados
+  fictícios informados é registrada junto com o pedido no LocalStorage.
 - As capturas de tela e a revisão final de acessibilidade permanecem pendentes.
 
 ## Apoio de IA
