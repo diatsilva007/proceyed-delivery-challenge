@@ -38,13 +38,14 @@ cada etapa. A especificação oficial permanece em
   aviso de imagem indisponível e melhorias de legibilidade e retorno do foco.
 - [x] Detalhes dos produtos com seleção de quantidade inteira, preço atualizado,
   bloqueio de indisponíveis e fechamento acessível por teclado.
+- [x] Serviços mock centralizados para clientes, produtos e pedidos conforme os
+  recursos e operações do contrato descrito no PDF; estado de carregamento e
+  recuperação para o cardápio.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Avaliar a aderência dos mocks ao contrato de endpoints do PDF; não há
-  integração com uma API real.
 - [ ] Continuar a revisão de acessibilidade, incluindo leitor de tela, e validar
   fluxos e responsividade após as próximas implementações.
 - [ ] Completar o README de entrega, conferir créditos das imagens e adicionar
@@ -54,9 +55,10 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Avaliar o contrato de endpoints descrito no PDF e continuar a revisão de
-acessibilidade dos fluxos. A persistência do carrinho é uma melhoria opcional a
-avaliar depois dos requisitos obrigatórios.
+Continuar a revisão de acessibilidade dos fluxos, inclusive com leitor de tela.
+A persistência do carrinho é uma melhoria opcional a avaliar depois dos
+requisitos obrigatórios. A conexão REST real permanece pendente porque nenhuma
+API foi fornecida.
 
 ## Validações registradas
 
@@ -79,19 +81,24 @@ avaliar depois dos requisitos obrigatórios.
 - Cardápio independente — sem overflow horizontal observado em 360, 768 e
   1366 px; sintaxe JavaScript verificada.
 - React — testes do serviço mock (4), lint e build passaram após os ajustes.
-- React — busca sem resultados e limpeza, validação, confirmação e histórico
+- React — busca sem resultados e limpeza, valid confirmação e histórico
   após recarga verificados no navegador com dados fictícios em origem separada.
 - React — feedback do carrinho, retorno do foco ao cancelar, remover ou diminuir
   o último item, e ao fechar comprovantes verificados; redução também testada
   com Enter. Falha de imagem simulada manteve o produto utilizável.
 - React — sem overflow horizontal observado em 360, 768 e 1366 px com item no
-  carrinho. As cores de texto secundário e destaque têm contraste calculado de
+  carrinho. As cores de texto secundário e destaquação,e têm contraste calculado de
   aproximadamente 7,01:1 e 5,95:1 sobre branco, respectivamente.
 - Detalhes de produto — adição de 2 unidades, subtotal, produto indisponível,
   fechamento por Escape e retorno do foco verificados no Chromium. A janela e a
   página permaneceram sem overflow em 360, 768 e 1366 px.
 - `node --test src/services/orderService.test.js`, `npm run lint` e
   `npm run build` — passaram após os detalhes de produto.
+- Contrato mock — 8 testes de serviços passaram para caminhos da API, clientes,
+  produtos e pedidos; lint e build passaram.
+- Cardápio React — estado de carregamento visível e finalização pelo serviço de
+  cliente/produto/pedido verificados no Chromium, sem erros no console após
+  recarga completa.
 
 ## Como manter este status
 
