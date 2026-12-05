@@ -828,11 +828,143 @@
   border: 0;
   border-radius: 10px;
   color: var(--color-white);
-  background: #b6aaa0;
-  cursor: not-allowed;
+  background: var(--color-accent);
+  cursor: pointer;
   font: inherit;
   font-size: 11px;
   font-weight: 700;
+}
+
+.checkout-button:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+}
+
+.checkout-button:disabled {
+  background: #8a7a70;
+  cursor: not-allowed;
+}
+
+.checkout-section {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto 64px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-white);
+}
+
+.checkout-section h2,
+.checkout-section h3 {
+  margin: 0 0 12px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+}
+
+.checkout-section h2 {
+  font-size: 26px;
+}
+
+.checkout-section h3 {
+  font-size: 18px;
+}
+
+.checkout-intro {
+  margin: 0 0 24px;
+  color: #62574f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.checkout-form,
+.checkout-field {
+  display: grid;
+  gap: 8px;
+}
+
+.checkout-form {
+  align-content: start;
+  gap: 16px;
+}
+
+.checkout-field label {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkout-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #b9aaa0;
+  border-radius: 9px;
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
+.checkout-field input[aria-invalid='true'] {
+  border-color: #a22920;
+}
+
+.field-error {
+  margin: 0;
+  color: #9c241b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checkout-form .text-button {
+  justify-self: start;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+.checkout-review {
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-page);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.checkout-review ul {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-review li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.checkout-review li strong {
+  flex-shrink: 0;
+}
+
+.checkout-review .order-total span {
+  font-size: 14px;
+}
+
+.receipt p {
+  margin: 8px 0;
+}
+
+@media (max-width: 700px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .demo-note {
