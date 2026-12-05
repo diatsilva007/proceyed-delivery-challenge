@@ -31,22 +31,26 @@ cada etapa. A especificação oficial permanece em
 - [x] Identificação do cliente com validação e confirmação de pedido simulada.
 - [x] Histórico e comprovantes simulados persistidos localmente; preços registrados
   no pedido e carrinho preservado em falha de gravação.
+- [x] Cardápio independente em HTML, CSS e JavaScript, com busca, categorias,
+  disponibilidade e carrinho em memória.
+- [x] README inicial na raiz com instruções para executar os dois projetos.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Construir o cardápio independente em HTML, CSS e JavaScript.
 - [ ] Validar acessibilidade, fluxos completos e responsividade após as próximas
   implementações.
-- [ ] Criar README de entrega, registrar limitações e adicionar screenshots.
+- [ ] Completar o README de entrega, conferir créditos das imagens e adicionar
+  screenshots.
 - [ ] Preparar o versionamento Git e a entrega conforme orientação do
   recrutamento.
 
 ## Próxima etapa
 
-Construir o cardápio independente em HTML, CSS e JavaScript, mantendo-o
-separado da aplicação React. Antes, avaliar a persistência do carrinho.
+Revisar os fluxos completos dos dois projetos, acessibilidade e requisitos do
+desafio. A persistência do carrinho é uma melhoria opcional a avaliar depois dos
+requisitos obrigatórios.
 
 ## Validações registradas
 
@@ -64,6 +68,10 @@ separado da aplicação React. Antes, avaliar a persistência do carrinho.
   gravação preservou o carrinho e os dados preenchidos.
 - Histórico — sem overflow horizontal observado em 360, 768 e 1366 px.
 - Testes do serviço mock, lint e build passaram após a persistência local.
+- Cardápio independente — abertura direta do HTML, busca, filtros, carrinho,
+  cálculos, teclado e estados de falha de dados/imagem verificados no navegador.
+- Cardápio independente — sem overflow horizontal observado em 360, 768 e
+  1366 px; sintaxe JavaScript verificada.
 
 ## Como manter este status
 
