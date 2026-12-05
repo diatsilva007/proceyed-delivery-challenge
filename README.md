@@ -45,11 +45,15 @@ necessário instalar pacotes ou iniciar a aplicação React.
   persiste após recarregar a página.
 - No cardápio independente, o carrinho também fica apenas em memória.
 - As imagens de demonstração são carregadas do [Unsplash](https://unsplash.com/)
-  e precisam de conexão à internet. As URLs estão nos arquivos de dados;
+  e precisam de conexão à internet; o React mostra um aviso quando uma imagem
+  não carrega. As URLs estão nos arquivos de dados;
   os créditos individuais e a adequação das imagens à entrega final ainda
   precisam ser conferidos.
 - Uma integração REST real, configuração de URL da API e modo conectado ainda
-  não foram implementados.
+  não foram implementados. A aderência do mock ao contrato de endpoints do PDF
+  ainda precisa ser avaliada.
+- Uma visualização dedicada de detalhes do produto com seleção de quantidade
+  ainda não foi implementada.
 - As capturas de tela e a revisão final de acessibilidade permanecem pendentes.
 
 ## Apoio de IA
