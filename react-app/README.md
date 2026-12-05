@@ -5,8 +5,13 @@
 O cardápio usa dados fictícios locais. A identificação do cliente e a
 confirmação são simuladas pelo serviço `src/services/orderService.js`: não há
 API, pagamento ou entrega real. Use apenas dados fictícios no formulário.
-O carrinho e o comprovante ficam somente em memória e são perdidos ao
-recarregar a página; o histórico persistente ainda não foi implementado.
+Os pedidos e comprovantes simulados ficam no LocalStorage do navegador, com
+preços registrados no momento da compra. Eles só estão disponíveis nesse
+navegador e endereço e podem ser apagados ao limpar seus dados. O armazenamento
+não é protegido: outras pessoas com acesso ao dispositivo podem ler os dados.
+Use somente dados fictícios. O carrinho continua apenas em memória e é perdido
+ao recarregar a página. Se não for possível ler ou salvar o histórico, a
+aplicação informa o problema e não confirma o pedido.
 
 Para executar, use `npm install` e depois `npm run dev` na pasta `react-app`.
 Para verificar o código, execute `npm run lint` e `npm run build`.
