@@ -15,6 +15,8 @@ function OrderSummary({
   onDecrease,
   onRemove,
   formatCurrency,
+  onCheckout,
+  submitting,
 }) {
   return (
     <aside className="order-card" id="pedido" aria-labelledby="order-title">
@@ -42,6 +44,7 @@ function OrderSummary({
                     <button
                       type="button"
                       aria-label={`Diminuir ${item.name}`}
+                      disabled={submitting}
                       onClick={() => onDecrease(item)}
                     >
                       <Minus size={13} aria-hidden="true" />
@@ -50,6 +53,7 @@ function OrderSummary({
                     <button
                       type="button"
                       aria-label={`Aumentar ${item.name}`}
+                      disabled={submitting}
                       onClick={() => onIncrease(item)}
                     >
                       <Plus size={13} aria-hidden="true" />
@@ -64,6 +68,7 @@ function OrderSummary({
                     className="remove-item"
                     type="button"
                     aria-label={`Remover ${item.name} do pedido`}
+                    disabled={submitting}
                     onClick={() => onRemove(item)}
                   >
                     <Trash2 size={15} aria-hidden="true" />
@@ -77,13 +82,17 @@ function OrderSummary({
             <span>Total dos itens</span>
             <strong>{formatCurrency(total)}</strong>
           </div>
-          <button className="checkout-button" type="button" disabled>
-            Finalização em breve
+          <button
+            className="checkout-button"
+            type="button"
+            onClick={onCheckout}
+            disabled={submitting}
+          >
+            Continuar pedido
             <ArrowRight size={17} aria-hidden="true" />
           </button>
           <p className="demo-note">
-            Demonstração: a finalização do pedido será adicionada na próxima
-            etapa.
+            Pedido simulado, sem pagamento ou entrega real.
           </p>
         </>
       ) : (
