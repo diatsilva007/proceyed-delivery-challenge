@@ -46,6 +46,9 @@ function App() {
   const [isNewOrder, setIsNewOrder] = useState(false)
   const [history, setHistory] = useState(readHistory)
   const submittingRef = useRef(false)
+  const orderHeadingRef = useRef(null)
+  const checkoutButtonRef = useRef(null)
+  const receiptTriggerRef = useRef(null)
 
   useEffect(() => {
     function handleStorageChange(event) {
@@ -91,7 +94,7 @@ function App() {
       ...currentCart,
       [product.id]: (currentCart[product.id] ?? 0) + 1,
     }))
-    setAnnouncement(`${product.name} adicionado ao seu pedido.`)
+    setAnnouncement(`${product.name} adicionado. No pedido: ${(cart[product.id] ?? 0) + 1}.`)
   }
 
   function decreaseQuantity(product) {
@@ -107,7 +110,7 @@ function App() {
 
       return nextCart
     })
-    setAnnouncement(`Quantidade de ${product.name} atualizada.`)
+    setAnnouncement(`Quantidade de ${product.name} atualizada: ${Math.max((cart[product.id] ?? 0) - 1, 0)}.`)
   }
 
   function removeFromCart(product) {
@@ -284,6 +287,7 @@ function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
+                      quantity={cart[product.id] ?? 0}
                       onAdd={addToCart}
                       formatCurrency={currency.format}
                       disabled={submitting}
@@ -325,6 +329,9 @@ function App() {
                 setCheckoutOpen(true)
               }}
               submitting={submitting}
+              announcement={announcement}
+              headingRef={orderHeadingRef}
+              checkoutButtonRef={checkoutButtonRef}
             />
           </div>
         </section>
@@ -337,7 +344,11 @@ function App() {
             submitting={submitting}
             error={checkoutError}
             onSubmit={submitOrder}
-            onCancel={() => setCheckoutOpen(false)}
+            onCancel={() => {
+              setCheckoutOpen(false)
+              const target = checkoutButtonRef.current ?? orderHeadingRef.current
+              target?.focus()
+            }}
           />
         )}
         {confirmedOrder && (
@@ -346,15 +357,20 @@ function App() {
             order={confirmedOrder}
             formatCurrency={currency.format}
             isNew={isNewOrder}
-            onClose={() => setConfirmedOrder(null)}
+            onClose={() => {
+              setConfirmedOrder(null)
+              const target = isNewOrder ? orderHeadingRef.current : receiptTriggerRef.current
+              target?.focus()
+            }}
           />
         )}
         <OrderHistory
           orders={history.orders}
           error={history.error}
           formatCurrency={currency.format}
-          onOpen={(order) => {
+          onOpen={(order, trigger) => {
             setIsNewOrder(false)
+            receiptTriggerRef.current = trigger
             setConfirmedOrder(order)
           }}
         />
@@ -365,9 +381,6 @@ function App() {
         <span>Dados e imagens de demonstração.</span>
       </footer>
 
-      <p className="visually-hidden" role="status" aria-live="polite">
-        {announcement}
-      </p>
     </div>
   )
 }
