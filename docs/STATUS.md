@@ -41,13 +41,14 @@ cada etapa. A especificação oficial permanece em
 - [x] Serviços mock centralizados para clientes, produtos e pedidos conforme os
   recursos e operações do contrato descrito no PDF; estado de carregamento e
   recuperação para o cardápio.
+- [x] Revisão de teclado, nomes acessíveis, foco visível e alvos de toque nos
+  fluxos principais dos dois projetos.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Continuar a revisão de acessibilidade, incluindo leitor de tela, e validar
-  fluxos e responsividade após as próximas implementações.
+- [ ] Fazer uma validação final opcional com um leitor de tela real.
 - [ ] Completar o README de entrega, conferir créditos das imagens e adicionar
   screenshots.
 - [ ] Preparar o versionamento Git e a entrega conforme orientação do
@@ -81,13 +82,13 @@ API foi fornecida.
 - Cardápio independente — sem overflow horizontal observado em 360, 768 e
   1366 px; sintaxe JavaScript verificada.
 - React — testes do serviço mock (4), lint e build passaram após os ajustes.
-- React — busca sem resultados e limpeza, valid confirmação e histórico
+- React — busca sem resultados e limpeza, validação, confirmação e histórico
   após recarga verificados no navegador com dados fictícios em origem separada.
 - React — feedback do carrinho, retorno do foco ao cancelar, remover ou diminuir
   o último item, e ao fechar comprovantes verificados; redução também testada
   com Enter. Falha de imagem simulada manteve o produto utilizável.
 - React — sem overflow horizontal observado em 360, 768 e 1366 px com item no
-  carrinho. As cores de texto secundário e destaquação,e têm contraste calculado de
+  carrinho. As cores de texto secundário e de destaque têm contraste calculado de
   aproximadamente 7,01:1 e 5,95:1 sobre branco, respectivamente.
 - Detalhes de produto — adição de 2 unidades, subtotal, produto indisponível,
   fechamento por Escape e retorno do foco verificados no Chromium. A janela e a
@@ -99,6 +100,12 @@ API foi fornecida.
 - Cardápio React — estado de carregamento visível e finalização pelo serviço de
   cliente/produto/pedido verificados no Chromium, sem erros no console após
   recarga completa.
+- Acessibilidade — navegação e árvore semântica verificadas no Chromium. No
+  React, o envio inválido move o foco para o primeiro campo, e os retornos do
+  formulário, comprovante e carrinho são anunciados com foco visível.
+- Acessibilidade — controles de quantidade e remoção medidos em 44 px nos dois
+  projetos; busca vazia, limpeza de filtros e remoção do último item testados
+  por teclado a 360 px, sem overflow horizontal.
 
 ## Como manter este status
 
