@@ -220,7 +220,10 @@ function App() {
           >
             <ShoppingBag size={18} aria-hidden="true" />
             <span>Meu pedido</span>
-            <span className="cart-count" aria-label={`${cartCount} itens`}>
+            <span
+              className="cart-count"
+              aria-label={`${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`}
+            >
               {cartCount}
             </span>
           </a>
