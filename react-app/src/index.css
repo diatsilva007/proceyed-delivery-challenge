@@ -58,7 +58,13 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-#order-title:focus-visible {
+#order-title:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.checkout-section h2:focus,
+#product-details-title:focus {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
