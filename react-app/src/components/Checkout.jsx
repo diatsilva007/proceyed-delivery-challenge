@@ -43,6 +43,11 @@ function Checkout({ items, total, formatCurrency, submitting, error, onSubmit, o
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
+      const firstInvalidField = fields.find((field) => nextErrors[field.name])
+      const form = event.currentTarget
+      requestAnimationFrame(() => {
+        form.querySelector(`#checkout-${firstInvalidField.name}`)?.focus()
+      })
       return
     }
 
