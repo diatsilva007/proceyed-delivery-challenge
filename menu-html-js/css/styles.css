@@ -21,6 +21,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline-offset: 3px;
 }
 
+#cart-title:focus {
+  outline: 3px solid #8b3c23;
+  outline-offset: 3px;
+}
+
 .container { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
 .skip-link {
   position: fixed;
@@ -56,7 +61,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .brand strong, .brand small { display: block; }
 .brand strong { font-size: 14px; }
-.brand small { margin-top: 2px; color: var(--muted); font-size: 11px; }
+.brand small { margin-top: 2px; color: var(--muted); font-size: 12px; }
 .site-header nav { display: flex; align-items: center; gap: 16px; }
 .site-header nav a { color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
@@ -90,7 +95,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .eyebrow {
   margin: 0;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -220,7 +225,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 @media (max-width: 390px) {
-  .brand small { font-size: 10px; }
+  .brand small { font-size: 12px; }
   .site-header nav { gap: 8px; }
   .site-header nav > a:first-child { display: none; }
 }
