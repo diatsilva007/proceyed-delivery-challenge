@@ -43,14 +43,17 @@ cada etapa. A especificação oficial permanece em
   recuperação para o cardápio.
 - [x] Revisão de teclado, nomes acessíveis, foco visível e alvos de toque nos
   fluxos principais dos dois projetos.
+- [x] README de entrega com execução, arquitetura, UX/UI, limitações, API mock,
+  ambiente futuro, evidências visuais e orientação sobre apoio de IA.
+- [x] Capturas de tela dos dois projetos em desktop e celular.
 
 ## Pendente
 
 - [ ] Definir nome comercial e identidade visual final, caso desejado.
 - [ ] Avaliar persistência do carrinho, que continua apenas em memória.
 - [ ] Fazer uma validação final opcional com um leitor de tela real.
-- [ ] Completar o README de entrega, conferir créditos das imagens e adicionar
-  screenshots.
+- [ ] Confirmar os créditos individuais dos autores das imagens antes de uma
+  eventual publicação comercial.
 - [ ] Preparar o versionamento Git e a entrega conforme orientação do
   recrutamento.
 
@@ -106,6 +109,8 @@ API foi fornecida.
 - Acessibilidade — controles de quantidade e remoção medidos em 44 px nos dois
   projetos; busca vazia, limpeza de filtros e remoção do último item testados
   por teclado a 360 px, sem overflow horizontal.
+- Documentação — README revisado com comandos atuais, arquitetura, decisões,
+  limitações, variáveis preparatórias e quatro evidências visuais verificadas.
 
 ## Como manter este status
 
