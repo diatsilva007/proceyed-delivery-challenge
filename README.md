@@ -1,6 +1,6 @@
-# Proceyed Delivery Challenge
+# Saborê — Proceyed Delivery Challenge
 
-Aplicação de delivery fictícia desenvolvida para o desafio técnico Front-End
+Aplicação Saborê, um delivery fictício desenvolvido para o desafio técnico Front-End
 Júnior/Pleno da Proceyed. A especificação oficial está em
 [docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf](docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf)
 e o andamento em [docs/STATUS.md](docs/STATUS.md).
@@ -18,6 +18,8 @@ e o andamento em [docs/STATUS.md](docs/STATUS.md).
 - confirmação simulada, histórico e comprovante;
 - estados de carregamento, sucesso e erro;
 - persistência demonstrativa dos pedidos no LocalStorage;
+- favoritos persistidos localmente e ranking de produtos mais pedidos;
+- impressão limpa do comprovante;
 - navegação por teclado, foco visível e alvos de toque confortáveis.
 
 ### Cardápio HTML/CSS/JavaScript
@@ -28,6 +30,7 @@ e o andamento em [docs/STATUS.md](docs/STATUS.md).
 - renderização dinâmica e segura;
 - busca e filtro por categoria sem recarga;
 - carrinho, quantidades e cálculo de total;
+- persistência validada do carrinho no LocalStorage;
 - produtos indisponíveis, falhas de imagem e lista vazia;
 - HTML semântico, foco visível e feedback de ações.
 
@@ -105,13 +108,27 @@ que exista integração HTTP. Nenhuma API ou formato JSON oficial foi fornecido.
 - Não há pagamento, entrega, rastreamento, autenticação nem backend real.
 - No React, pedidos são salvos apenas neste navegador, sem proteção apropriada
   para dados pessoais. Use somente informações fictícias.
-- O carrinho dos dois projetos permanece em memória e é perdido ao recarregar.
+- O carrinho da aplicação React permanece em memória. O carrinho independente
+  é persistido no LocalStorage deste navegador.
 - Preços e disponibilidade são validados pelo serviço mock no momento da
   confirmação. Em uma API real, essa validação deve continuar no servidor.
 - Imagens são carregadas do Unsplash e dependem de internet. As URLs estão nos
-  arquivos de dados; os nomes individuais dos autores não estavam disponíveis
-  nos recursos incorporados e devem ser confirmados antes de uma publicação
-  comercial.
+  arquivos de dados e os créditos verificáveis constam abaixo.
+
+## Créditos das imagens
+
+| Produto | Fotógrafo | Fonte |
+| --- | --- | --- |
+| Clássico da casa | Adam Bartoszewicz | [Unsplash](https://unsplash.com/photos/vdkyWisomns) |
+| Pizza da horta | Ivan Torres | [Unsplash](https://unsplash.com/photos/MQUqbmszGGM) |
+| Batata crocante | Mitchell Luo | [Unsplash](https://unsplash.com/photos/ChXHveqrb28) |
+| Salada colorida | Anna Pelzer | [Unsplash](https://unsplash.com/photos/IGfIGP5ONV0) |
+| Brownie da casa | Pushpak Dsilva | [Unsplash](https://unsplash.com/photos/2UeBOL7UD34) |
+| Limonada natural | Francesca Hotchin | [Unsplash](https://unsplash.com/photos/p5EiqkBYIEE) |
+
+As fotos permanecem sujeitas à licença do Unsplash. A identidade comercial foi
+definida como Saborê para esta entrega, mantendo a paleta terracota previamente
+aprovada.
 
 ## Demonstrações
 
