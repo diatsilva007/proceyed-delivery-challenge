@@ -334,9 +334,19 @@ function App() {
                   key={category}
                   type="button"
                   aria-pressed={selectedCategory === category}
+                  aria-label={
+                    category === 'Favoritos'
+                      ? `Favoritos, ${favorites.ids.length} ${favorites.ids.length === 1 ? 'item' : 'itens'}`
+                      : undefined
+                  }
                   onClick={() => setSelectedCategory(category)}
                 >
-                  {category}
+                  <span>{category}</span>
+                  {category === 'Favoritos' && (
+                    <span className="favorite-count" aria-hidden="true">
+                      {favorites.ids.length}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
