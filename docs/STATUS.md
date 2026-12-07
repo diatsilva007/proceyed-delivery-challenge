@@ -11,7 +11,7 @@ cada etapa. A especificação oficial permanece em
   `menu-html-js/`.
 - [x] Usar mocks temporários enquanto a API REST não for disponibilizada.
 - [x] Guardar pedidos simulados em LocalStorage, somente com dados fictícios.
-- [ ] Nome comercial e identidade final ainda não definidos.
+- [x] Nome comercial definido como Saborê; identidade mantém a paleta terracota.
 
 ## Concluído
 
@@ -47,24 +47,27 @@ cada etapa. A especificação oficial permanece em
   ambiente futuro, evidências visuais e orientação sobre apoio de IA.
 - [x] GIFs dos dois projetos demonstrando os fluxos em desktop e celular,
   além da confirmação, do comprovante e do histórico no React.
+- [x] Opcionais técnicos: persistência do carrinho independente, favoritos,
+  produtos mais pedidos e impressão do comprovante.
+- [x] Créditos das seis imagens registrados com autor e página no Unsplash.
+- [x] Identidade Saborê aplicada aos dois projetos, páginas, favicon, README e
+  demonstrações animadas.
+- [x] READMEs e comandos de validação revisados; texto padrão do Vite removido.
+- [x] Versionamento preparado para commit manual: diff validado, remoto
+  configurado e dados de demonstração ausentes.
 
 ## Pendente
 
-- [ ] Definir nome comercial e identidade visual final, caso desejado.
-- [ ] Avaliar persistência do carrinho, que continua apenas em memória.
-- [ ] Fazer uma validação final opcional com um leitor de tela real.
-- [ ] Confirmar os créditos individuais dos autores das imagens antes de uma
-  eventual publicação comercial.
-- [ ] Preparar o versionamento Git e a entrega conforme orientação do
-  recrutamento.
+- [ ] Fazer uma validação manual final com Narrador: a execução local exigiu
+  elevação do Windows. A árvore de acessibilidade, semântica, nomes e focos já
+  foram verificados pelo Chromium e pelo inspetor de acessibilidade.
 
 ## Próxima etapa
 
 Realizar a revisão final com o candidato, criar o commit manual e publicar a
-branch para entrega. A persistência do carrinho, a validação com leitor de tela
-e os créditos individuais das imagens são opcionais antes de uma eventual
-publicação comercial. A conexão REST real permanece fora desta entrega porque
-nenhuma API foi fornecida.
+branch para entrega. A validação manual com leitor de tela pode ser concluída
+antes de uma publicação comercial. A conexão REST real permanece fora desta
+entrega porque nenhuma API foi fornecida.
 
 ## Validações registradas
 
@@ -118,6 +121,21 @@ nenhuma API foi fornecida.
   corte, preservando o diálogo completo e o carrinho completo em desktop e
   celular. Um quinto GIF demonstra finalização, comprovante, recarga e reabertura
   pelo histórico; o pedido fictício usado na captura foi removido depois.
+- Opcionais — carrinho do cardápio HTML persistido no LocalStorage com validação;
+  favoritos persistidos, ranking de mais pedidos baseado no histórico e
+  impressão do comprovante implementados no React.
+- Opcionais — 11 testes de serviços passaram; favoritos após recarga, carrinho
+  HTML após recarga, ranking, estado impresso e três larguras responsivas
+  verificados no Chromium.
+- Créditos — as seis fotos foram vinculadas a páginas verificáveis do Unsplash,
+  com autores registrados no README e URLs também nos arquivos de dados.
+- Marca — Saborê aplicado nos dois cabeçalhos, títulos, rodapés e favicons; os
+  cinco GIFs do README foram regenerados com a interface final.
+- Versionamento — `git diff --check`, `main...origin/main`, configuração do
+  remoto e ausência de chaves no LocalStorage de teste verificados.
+- Leitor de tela — a árvore exposta pelo navegador foi inspecionada com os
+  principais controles identificados; a ativação do Narrador foi bloqueada pelo
+  Windows por exigir elevação.
 
 ## Como manter este status
 
