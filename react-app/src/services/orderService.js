@@ -115,3 +115,21 @@ export async function getMockOrder(id, storage) {
 
   return structuredClone(order)
 }
+
+export function summarizePopularProducts(orders, products, limit = 3) {
+  const totals = new Map()
+  for (const order of orders) {
+    for (const item of order.items) {
+      totals.set(item.id, (totals.get(item.id) ?? 0) + item.quantity)
+    }
+  }
+
+  return [...totals]
+    .sort(([, left], [, right]) => right - left)
+    .map(([id, quantity]) => ({
+      product: products.find((entry) => entry.id === id),
+      quantity,
+    }))
+    .filter(({ product }) => product?.available)
+    .slice(0, limit)
+}
