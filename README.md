@@ -1,65 +1,143 @@
 # Proceyed Delivery Challenge
 
-Projeto de demonstração de delivery para o desafio técnico Front-End da
-Proceyed. A especificação está em
+Aplicação de delivery fictícia desenvolvida para o desafio técnico Front-End
+Júnior/Pleno da Proceyed. A especificação oficial está em
 [docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf](docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf)
 e o andamento em [docs/STATUS.md](docs/STATUS.md).
 
-## Projetos
+## Entregáveis
 
-- `react-app/`: aplicação React com cardápio, detalhes dos produtos, seleção
-  de quantidade, carrinho, identificação, confirmação, histórico e comprovante
-  simulados.
-- `menu-html-js/`: cardápio independente com HTML, CSS e JavaScript puro,
-  busca, categorias e carrinho. Não depende da aplicação React.
+### React
+
+`react-app/` contém a jornada principal:
+
+- catálogo com busca, categorias, disponibilidade e estado vazio;
+- detalhes do produto e seleção de quantidade;
+- carrinho em memória com subtotal e total;
+- identificação do cliente e validação de nome, telefone, e-mail e endereço;
+- confirmação simulada, histórico e comprovante;
+- estados de carregamento, sucesso e erro;
+- persistência demonstrativa dos pedidos no LocalStorage;
+- navegação por teclado, foco visível e alvos de toque confortáveis.
+
+### Cardápio HTML/CSS/JavaScript
+
+`menu-html-js/` é independente do React e inclui:
+
+- carregamento dos produtos a partir de um array local;
+- renderização dinâmica e segura;
+- busca e filtro por categoria sem recarga;
+- carrinho, quantidades e cálculo de total;
+- produtos indisponíveis, falhas de imagem e lista vazia;
+- HTML semântico, foco visível e feedback de ações.
 
 ## Como executar
 
-### Aplicação React
+### React
 
-É necessário Node.js compatível com Vite 8: versão 20.19 ou superior da série
-20, ou versão 22.12 ou superior. Na pasta `react-app`, execute:
+Pré-requisito: Node.js 20.19+ ou 22.12+.
 
 ```sh
+cd react-app
 npm install
 npm run dev
 ```
 
-Abra o endereço apresentado pelo Vite. Para validar o projeto:
+Abra o endereço informado pelo Vite.
+
+Validações disponíveis:
 
 ```sh
 npm run lint
 npm run build
-node --test src/services/orderService.test.js
+node --test src/services/*.test.js
 ```
+
+O projeto não precisa de variáveis para funcionar em modo mock. O arquivo
+`react-app/.env.example` apenas prepara nomes para uma futura integração REST;
+ele não habilita chamadas HTTP.
 
 ### Cardápio independente
 
-Abra `menu-html-js/index.html` em um navegador com JavaScript habilitado. Não é
-necessário instalar pacotes ou iniciar a aplicação React.
+Abra `menu-html-js/index.html` diretamente em um navegador. Não são necessários
+servidor, instalação de dependências ou execução do React.
 
-## Dados, limitações e recursos
+## Decisões de UX/UI
 
-- Os produtos e pedidos são fictícios. Não há API real, pagamento nem entrega.
-- No React, pedidos simulados são armazenados no LocalStorage do navegador,
-  sem proteção de dados. Use apenas informações fictícias. O carrinho não
-  persiste após recarregar a página.
-- No cardápio independente, o carrinho também fica apenas em memória.
-- As imagens de demonstração são carregadas do [Unsplash](https://unsplash.com/)
-  e precisam de conexão à internet; o React mostra um aviso quando uma imagem
-  não carrega. As URLs estão nos arquivos de dados;
-  os créditos individuais e a adequação das imagens à entrega final ainda
-  precisam ser conferidos.
-- Uma integração REST real, configuração de URL da API e modo conectado ainda
-  não foram implementados. Os mocks estão organizados segundo os recursos do
-  PDF — clientes em `/api/clientes`, produtos em `/api/produtos` e pedidos em
-  `/api/pedidos` — mas não realizam requisições HTTP. Os serviços simulam atraso,
-  erros de recurso inexistente e validação final de produto e quantidade.
-- Clientes simulados ficam em memória durante a sessão. Uma cópia dos dados
-  fictícios informados é registrada junto com o pedido no LocalStorage.
-- As capturas de tela e a revisão final de acessibilidade permanecem pendentes.
+- Layout mobile-first, validado em larguras aproximadas de 360, 768 e 1366 px.
+- Paleta de neutros claros com terracota como acento; não representa uma
+  identidade comercial definitiva.
+- Preço, disponibilidade e carrinho recebem destaque visual.
+- A quantidade é inteira e nunca menor que 1 nos detalhes ou no carrinho.
+- As ações informam o resultado de forma visível e por `aria-live`.
+- Janelas e seções retornam o foco ao ponto de origem ao serem fechadas.
+- Textos de erro não dependem apenas de cor.
+- Imagens mantêm proporção e possuem alternativa informativa; falhas exibem um
+  aviso sem impedir o uso do produto.
+
+## Arquitetura
+
+```text
+react-app/src/
+  components/       componentes visuais e fluxos
+  data/             produtos demonstrativos
+  services/         acesso mock a clientes, produtos e pedidos
+  App.jsx           composição e estado principal
+menu-html-js/
+  css/              estilos independentes
+  js/               dados e lógica em JavaScript puro
+docs/
+  screenshots/      evidências visuais em desktop e celular
+```
+
+Os serviços mock seguem os recursos descritos no desafio:
+
+- clientes: `/api/clientes`;
+- produtos: `/api/produtos`;
+- pedidos: `/api/pedidos`.
+
+Isso organiza o mesmo contrato esperado por uma futura API, mas não significa
+que exista integração HTTP. Nenhuma API ou formato JSON oficial foi fornecido.
+
+## Dados e limites
+
+- Produtos, clientes e pedidos são fictícios.
+- Não há pagamento, entrega, rastreamento, autenticação nem backend real.
+- No React, pedidos são salvos apenas neste navegador, sem proteção apropriada
+  para dados pessoais. Use somente informações fictícias.
+- O carrinho dos dois projetos permanece em memória e é perdido ao recarregar.
+- Preços e disponibilidade são validados pelo serviço mock no momento da
+  confirmação. Em uma API real, essa validação deve continuar no servidor.
+- Imagens são carregadas do Unsplash e dependem de internet. As URLs estão nos
+  arquivos de dados; os nomes individuais dos autores não estavam disponíveis
+  nos recursos incorporados e devem ser confirmados antes de uma publicação
+  comercial.
+
+## Evidências visuais
+
+### React — desktop
+
+![Aplicação React em desktop](docs/screenshots/react-desktop.png)
+
+### React — celular
+
+![Aplicação React em celular](docs/screenshots/react-mobile.png)
+
+### HTML — desktop
+
+![Cardápio HTML em desktop](docs/screenshots/menu-html-desktop.png)
+
+### HTML — celular
+
+![Cardápio HTML em celular](docs/screenshots/menu-html-mobile-360.png)
+
+## Validação registrada
+
+Detalhes executados e limitações estão em [docs/STATUS.md](docs/STATUS.md).
+Incluem testes dos serviços, lint, build, fluxos no Chromium, teclado,
+responsividade e ausência de overflow em 360, 768 e 1366 px.
 
 ## Apoio de IA
 
-O desenvolvimento utilizou GitHub Copilot como apoio à análise e implementação.
-As decisões e o código devem ser revisados e compreendidos pelo candidato.
+GitHub Copilot apoiou a análise dos requisitos e a implementação. O candidato
+deve revisar, compreender e conseguir explicar o código e as decisões adotadas.
