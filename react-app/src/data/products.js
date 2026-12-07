@@ -8,8 +8,10 @@ export const products = [
     category: 'Hambúrgueres',
     available: true,
     image:
-      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Hambúrguer artesanal com queijo, alface e tomate',
+      'https://images.unsplash.com/photo-1667329829058-ac191ba4a905?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Hambúrguer com queijo em pão de gergelim',
+    imageCredit: 'Adam Bartoszewicz',
+    imageSource: 'https://unsplash.com/photos/vdkyWisomns',
   },
   {
     id: 'pizza-da-horta',
@@ -21,7 +23,9 @@ export const products = [
     available: true,
     image:
       'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Pizza assada com queijo e folhas de manjericão',
+    imageAlt: 'Pizza de queijo com tomates e alecrim',
+    imageCredit: 'Ivan Torres',
+    imageSource: 'https://unsplash.com/photos/MQUqbmszGGM',
   },
   {
     id: 'batata-crocante',
@@ -32,8 +36,10 @@ export const products = [
     category: 'Acompanhamentos',
     available: true,
     image:
-      'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Porção de batatas fritas douradas',
+      'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Porção de batatas fritas em uma cesta',
+    imageCredit: 'Mitchell Luo',
+    imageSource: 'https://unsplash.com/photos/ChXHveqrb28',
   },
   {
     id: 'salada-colorida',
@@ -44,8 +50,10 @@ export const products = [
     category: 'Saladas',
     available: true,
     image:
-      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Salada fresca com folhas, tomate e vegetais variados',
+      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Tigela colorida com folhas e vegetais variados',
+    imageCredit: 'Anna Pelzer',
+    imageSource: 'https://unsplash.com/photos/IGfIGP5ONV0',
   },
   {
     id: 'brownie-da-casa',
@@ -57,7 +65,9 @@ export const products = [
     available: true,
     image:
       'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Brownie de chocolate servido em pedaços',
+    imageAlt: 'Brownies de chocolate empilhados com molho de chocolate',
+    imageCredit: 'Pushpak Dsilva',
+    imageSource: 'https://unsplash.com/photos/2UeBOL7UD34',
   },
   {
     id: 'limonada-natural',
@@ -68,7 +78,9 @@ export const products = [
     category: 'Bebidas',
     available: false,
     image:
-      'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Bebida cítrica gelada com rodelas de limão',
+      'https://images.unsplash.com/photo-1507281549113-040fcfef650e?auto=format&fit=crop&w=900&q=85',
+    imageAlt: 'Copo de limonada ao lado de limões cortados',
+    imageCredit: 'Francesca Hotchin',
+    imageSource: 'https://unsplash.com/photos/p5EiqkBYIEE',
   },
 ]
