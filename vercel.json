@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --prefix react-app",
+  "buildCommand": "npm run build --prefix react-app && node scripts/prepare-vercel.mjs",
+  "outputDirectory": "react-app/dist",
+  "rewrites": [
+    {
+      "source": "/menu-html-js",
+      "destination": "/menu-html-js/index.html"
+    }
+  ]
+}

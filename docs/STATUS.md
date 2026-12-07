@@ -56,6 +56,8 @@ cada etapa. A especificação oficial permanece em
 - [x] READMEs e comandos de validação revisados; texto padrão do Vite removido.
 - [x] Versionamento preparado para commit manual: diff validado, remoto
   configurado e dados de demonstração ausentes.
+- [x] Configuração da Vercel preparada para publicar React em `/` e o cardápio
+  HTML independente em `/menu-html-js/`.
 
 ## Pendente
 
@@ -134,6 +136,7 @@ entrega porque nenhuma API foi fornecida.
   cinco GIFs do README foram regenerados com a interface final.
 - Versionamento — `git diff --check`, `main...origin/main`, configuração do
   remoto e ausência de chaves no LocalStorage de teste verificados.
+- Deploy — build da Vercel testado localmente com os dois entregáveis na saída.
 - Leitor de tela — a árvore exposta pelo navegador foi inspecionada com os
   principais controles identificados; a ativação do Narrador foi bloqueada pelo
   Windows por exigir elevação.

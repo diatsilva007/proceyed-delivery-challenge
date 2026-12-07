@@ -60,6 +60,18 @@ O projeto não precisa de variáveis para funcionar em modo mock. O arquivo
 `react-app/.env.example` apenas prepara nomes para uma futura integração REST;
 ele não habilita chamadas HTTP.
 
+### Vercel
+
+O projeto possui configuração gratuita na Vercel. Ao importar este repositório:
+
+- mantenha o diretório raiz do projeto;
+- use a branch `main`;
+- não configure variáveis de ambiente para o modo mock.
+
+A página principal é publicada na raiz e o cardápio independente fica em
+`/menu-html-js/`. O arquivo `scripts/prepare-vercel.mjs` copia o projeto HTML
+para a saída estática durante o build.
+
 ### Cardápio independente
 
 Abra `menu-html-js/index.html` diretamente em um navegador. Não são necessários
