@@ -123,6 +123,10 @@ que exista integração HTTP. Nenhuma API ou formato JSON oficial foi fornecido.
 
 ![Demonstração da aplicação React em celular](docs/demos/react-mobile.gif)
 
+### React — confirmação e histórico
+
+![Demonstração de confirmação, comprovante e histórico no React](docs/demos/react-history.gif)
+
 ### HTML — desktop
 
 ![Demonstração do cardápio HTML em desktop](docs/demos/html-desktop.gif)
