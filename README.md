@@ -87,7 +87,7 @@ menu-html-js/
   css/              estilos independentes
   js/               dados e lógica em JavaScript puro
 docs/
-  screenshots/      evidências visuais em desktop e celular
+  demos/            demonstrações animadas em desktop e celular
 ```
 
 Os serviços mock seguem os recursos descritos no desafio:
@@ -113,23 +113,23 @@ que exista integração HTTP. Nenhuma API ou formato JSON oficial foi fornecido.
   nos recursos incorporados e devem ser confirmados antes de uma publicação
   comercial.
 
-## Evidências visuais
+## Demonstrações
 
 ### React — desktop
 
-![Aplicação React em desktop](docs/screenshots/react-desktop.png)
+![Demonstração da aplicação React em desktop](docs/demos/react-desktop.gif)
 
 ### React — celular
 
-![Aplicação React em celular](docs/screenshots/react-mobile.png)
+![Demonstração da aplicação React em celular](docs/demos/react-mobile.gif)
 
 ### HTML — desktop
 
-![Cardápio HTML em desktop](docs/screenshots/menu-html-desktop.png)
+![Demonstração do cardápio HTML em desktop](docs/demos/html-desktop.gif)
 
 ### HTML — celular
 
-![Cardápio HTML em celular](docs/screenshots/menu-html-mobile-360.png)
+![Demonstração do cardápio HTML em celular](docs/demos/html-mobile.gif)
 
 ## Validação registrada
 
