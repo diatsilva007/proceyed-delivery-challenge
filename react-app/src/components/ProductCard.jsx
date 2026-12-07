@@ -1,7 +1,16 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Heart, Plus } from 'lucide-react'
 
-function ProductCard({ product, quantity, onAdd, onOpenDetails, formatCurrency, disabled }) {
+function ProductCard({
+  product,
+  quantity,
+  favorite,
+  onToggleFavorite,
+  onAdd,
+  onOpenDetails,
+  formatCurrency,
+  disabled,
+}) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
@@ -9,6 +18,15 @@ function ProductCard({ product, quantity, onAdd, onOpenDetails, formatCurrency, 
       className={`product-card${product.available ? '' : ' product-card-unavailable'}`}
     >
       <div className="product-image-wrap">
+        <button
+          className={`favorite-button${favorite ? ' favorite-button-active' : ''}`}
+          type="button"
+          aria-pressed={favorite}
+          aria-label={`${favorite ? 'Remover' : 'Adicionar'} ${product.name} ${favorite ? 'dos' : 'aos'} favoritos`}
+          onClick={() => onToggleFavorite(product)}
+        >
+          <Heart size={19} fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
         {imageFailed ? (
           <div className="product-image-fallback">Imagem indisponível</div>
         ) : (
