@@ -48,7 +48,8 @@ cada etapa. A especificação oficial permanece em
 - [x] GIFs dos dois projetos demonstrando os fluxos em desktop e celular,
   além da confirmação, do comprovante e do histórico no React.
 - [x] Opcionais técnicos: persistência do carrinho independente, favoritos,
-  produtos mais pedidos e impressão do comprovante.
+  produtos mais pedidos, indicador de quantidade de favoritos e impressão do
+  comprovante.
 - [x] Créditos das seis imagens registrados com autor e página no Unsplash.
 - [x] Identidade Saborê aplicada aos dois projetos, páginas, favicon, README e
   demonstrações animadas.
