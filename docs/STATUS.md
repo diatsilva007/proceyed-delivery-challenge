@@ -60,10 +60,11 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Continuar a revisão de acessibilidade dos fluxos, inclusive com leitor de tela.
-A persistência do carrinho é uma melhoria opcional a avaliar depois dos
-requisitos obrigatórios. A conexão REST real permanece pendente porque nenhuma
-API foi fornecida.
+Realizar a revisão final com o candidato, criar o commit manual e publicar a
+branch para entrega. A persistência do carrinho, a validação com leitor de tela
+e os créditos individuais das imagens são opcionais antes de uma eventual
+publicação comercial. A conexão REST real permanece fora desta entrega porque
+nenhuma API foi fornecida.
 
 ## Validações registradas
 
@@ -111,7 +112,7 @@ API foi fornecida.
   projetos; busca vazia, limpeza de filtros e remoção do último item testados
   por teclado a 360 px, sem overflow horizontal.
 - Documentação — README revisado com comandos atuais, arquitetura, decisões,
-  limitações, variáveis preparatórias e quatro GIFs verificados.
+  limitações, variáveis preparatórias e cinco GIFs verificados.
 - Demonstrações — fluxos reais capturados no Chromium e convertidos para GIF:
   busca, detalhes, carrinho e quantidades. Os GIFs do React foram refeitos sem
   corte, preservando o diálogo completo e o carrinho completo em desktop e
