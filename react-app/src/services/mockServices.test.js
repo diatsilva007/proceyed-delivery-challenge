@@ -8,7 +8,11 @@ import {
   updateMockCustomer,
 } from './customerService.js'
 import { getMockProduct, listMockProducts } from './productService.js'
-import { createMockOrder, getMockOrder } from './orderService.js'
+import {
+  createMockOrder,
+  getMockOrder,
+  summarizePopularProducts,
+} from './orderService.js'
 
 test('expõe os caminhos do contrato de API descritos no desafio', () => {
   assert.equal(API_ENDPOINTS.clients, '/api/clientes')
@@ -74,4 +78,27 @@ test('consulta um pedido criado pelo serviço mock', async () => {
 
   assert.deepEqual(await getMockOrder(order.number, storage), order)
   await assert.rejects(getMockOrder('inexistente', storage), /não encontrado/)
+})
+
+test('resume os produtos mais pedidos pelo histórico local', async () => {
+  const products = await listMockProducts()
+  const popular = summarizePopularProducts([
+    {
+      items: [
+        { id: 'classico-da-casa', quantity: 1 },
+        { id: 'pizza-da-horta', quantity: 2 },
+      ],
+    },
+    {
+      items: [{ id: 'classico-da-casa', quantity: 3 }],
+    },
+  ], products)
+
+  assert.deepEqual(
+    popular.map(({ product, quantity }) => [product.id, quantity]),
+    [
+      ['classico-da-casa', 4],
+      ['pizza-da-horta', 2],
+    ],
+  )
 })
