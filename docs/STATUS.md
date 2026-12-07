@@ -58,6 +58,7 @@ cada etapa. A especificação oficial permanece em
   configurado e dados de demonstração ausentes.
 - [x] Configuração da Vercel preparada para publicar React em `/` e o cardápio
   HTML independente em `/menu-html-js/`.
+- [x] Deploy gratuito concluído na Vercel: React e HTML publicados e testados.
 
 ## Pendente
 
@@ -67,10 +68,9 @@ cada etapa. A especificação oficial permanece em
 
 ## Próxima etapa
 
-Realizar a revisão final com o candidato, criar o commit manual e publicar a
-branch para entrega. A validação manual com leitor de tela pode ser concluída
-antes de uma publicação comercial. A conexão REST real permanece fora desta
-entrega porque nenhuma API foi fornecida.
+Projeto publicado e pronto para entrega. A validação manual com leitor de tela
+pode ser concluída antes de uma publicação comercial. A conexão REST real
+permanece fora desta entrega porque nenhuma API foi fornecida.
 
 ## Validações registradas
 
@@ -137,6 +137,9 @@ entrega porque nenhuma API foi fornecida.
 - Versionamento — `git diff --check`, `main...origin/main`, configuração do
   remoto e ausência de chaves no LocalStorage de teste verificados.
 - Deploy — build da Vercel testado localmente com os dois entregáveis na saída.
+- Produção — `https://sabore-brown.vercel.app/` respondeu 200, carregou 6
+  produtos e atualizou favoritos; `/menu-html-js/` respondeu 200 e restaurou o
+  carrinho após recarga.
 - Leitor de tela — a árvore exposta pelo navegador foi inspecionada com os
   principais controles identificados; a ativação do Narrador foi bloqueada pelo
   Windows por exigir elevação.

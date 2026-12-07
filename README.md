@@ -5,6 +5,14 @@ Júnior/Pleno da Proceyed. A especificação oficial está em
 [docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf](docs/Proceyed_Teste_Tecnico_Front_End_Junior_Pleno.pdf)
 e o andamento em [docs/STATUS.md](docs/STATUS.md).
 
+## Produção
+
+- Aplicação React: https://sabore-brown.vercel.app/
+- Cardápio HTML independente: https://sabore-brown.vercel.app/menu-html-js/
+
+O projeto utiliza o plano Hobby gratuito da Vercel e redeploya automaticamente
+a partir da branch `main`.
+
 ## Entregáveis
 
 ### React
