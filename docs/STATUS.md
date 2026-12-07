@@ -45,7 +45,7 @@ cada etapa. A especificação oficial permanece em
   fluxos principais dos dois projetos.
 - [x] README de entrega com execução, arquitetura, UX/UI, limitações, API mock,
   ambiente futuro, evidências visuais e orientação sobre apoio de IA.
-- [x] Capturas de tela dos dois projetos em desktop e celular.
+- [x] GIFs dos dois projetos demonstrando os fluxos em desktop e celular.
 
 ## Pendente
 
@@ -110,7 +110,11 @@ API foi fornecida.
   projetos; busca vazia, limpeza de filtros e remoção do último item testados
   por teclado a 360 px, sem overflow horizontal.
 - Documentação — README revisado com comandos atuais, arquitetura, decisões,
-  limitações, variáveis preparatórias e quatro evidências visuais verificadas.
+  limitações, variáveis preparatórias e quatro GIFs verificados.
+- Demonstrações — fluxos reais capturados no Chromium e convertidos para GIF:
+  busca, detalhes, carrinho e quantidades. Os GIFs do React foram refeitos sem
+  corte, preservando o diálogo completo e o carrinho completo em desktop e
+  celular.
 
 ## Como manter este status
 
