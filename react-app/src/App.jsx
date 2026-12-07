@@ -12,9 +12,16 @@ import ProductDetails from './components/ProductDetails.jsx'
 import Checkout from './components/Checkout.jsx'
 import OrderConfirmation from './components/OrderConfirmation.jsx'
 import OrderHistory from './components/OrderHistory.jsx'
-import { createMockOrder, listMockOrders, ORDERS_STORAGE_KEY } from './services/orderService.js'
+import PopularProducts from './components/PopularProducts.jsx'
+import {
+  createMockOrder,
+  listMockOrders,
+  ORDERS_STORAGE_KEY,
+  summarizePopularProducts,
+} from './services/orderService.js'
 import { createMockCustomer } from './services/customerService.js'
 import { listMockProducts } from './services/productService.js'
+import { listFavoriteIds, saveFavoriteIds, FAVORITES_STORAGE_KEY } from './services/favoriteService.js'
 import './App.css'
 
 const currency = new Intl.NumberFormat('pt-BR', {
@@ -28,6 +35,15 @@ function readHistory() {
   } catch (error) {
     console.error('Falha ao carregar o histórico simulado:', error)
     return { orders: [], error: error.message }
+  }
+}
+
+function readFavorites() {
+  try {
+    return { ids: listFavoriteIds(), error: '' }
+  } catch (error) {
+    console.error('Falha ao carregar favoritos:', error)
+    return { ids: [], error: error.message }
   }
 }
 
@@ -47,6 +63,7 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [isNewOrder, setIsNewOrder] = useState(false)
   const [history, setHistory] = useState(readHistory)
+  const [favorites, setFavorites] = useState(readFavorites)
   const submittingRef = useRef(false)
   const orderHeadingRef = useRef(null)
   const checkoutButtonRef = useRef(null)
@@ -57,6 +74,9 @@ function App() {
     function handleStorageChange(event) {
       if (event.key === ORDERS_STORAGE_KEY || event.key === null) {
         setHistory(readHistory())
+      }
+      if (event.key === FAVORITES_STORAGE_KEY || event.key === null) {
+        setFavorites(readFavorites())
       }
     }
 
@@ -90,7 +110,11 @@ function App() {
   }, [productsRequest])
 
   const categories = useMemo(
-    () => ['Todos', ...new Set(products.map((product) => product.category))],
+    () => [
+      'Todos',
+      'Favoritos',
+      ...new Set(products.map((product) => product.category)),
+    ],
     [products],
   )
 
@@ -102,11 +126,17 @@ function App() {
         .toLocaleLowerCase('pt-BR')
         .includes(normalizedSearch)
       const matchesCategory =
-        selectedCategory === 'Todos' || product.category === selectedCategory
+        selectedCategory === 'Todos' ||
+        (selectedCategory === 'Favoritos' && favorites.ids.includes(product.id)) ||
+        product.category === selectedCategory
 
       return matchesSearch && matchesCategory
     })
-  }, [products, search, selectedCategory])
+  }, [favorites.ids, products, search, selectedCategory])
+
+  const popularProducts = useMemo(() => {
+    return summarizePopularProducts(history.orders, products)
+  }, [history.orders, products])
 
   const cartItems = useMemo(
     () =>
@@ -155,6 +185,25 @@ function App() {
     setAnnouncement(`${product.name} removido do seu pedido.`)
   }
 
+  function toggleFavorite(product) {
+    const isFavorite = favorites.ids.includes(product.id)
+    const ids = isFavorite
+      ? favorites.ids.filter((id) => id !== product.id)
+      : [...favorites.ids, product.id]
+
+    setFavorites({ ids, error: '' })
+    try {
+      saveFavoriteIds(ids)
+      setAnnouncement(
+        `${product.name} ${isFavorite ? 'removido dos' : 'adicionado aos'} favoritos.`,
+      )
+    } catch (error) {
+      console.error('Falha ao salvar favoritos:', error)
+      setFavorites({ ids, error: error.message })
+      setAnnouncement(`${product.name} atualizado nesta página, mas não foi possível salvar o favorito.`)
+    }
+  }
+
   function clearFilters() {
     setSearch('')
     setSelectedCategory('Todos')
@@ -198,7 +247,7 @@ function App() {
               <UtensilsCrossed size={21} strokeWidth={2.2} />
             </span>
             <span className="brand-copy">
-              <strong>Cardápio digital</strong>
+              <strong>Saborê</strong>
               <span>Demonstração de delivery</span>
             </span>
           </a>
@@ -306,6 +355,15 @@ function App() {
 
           <div className="content-layout">
             <div className="product-area">
+              <PopularProducts
+                products={popularProducts}
+                disabled={submitting}
+                onAdd={addToCart}
+                onOpenDetails={(product, trigger) => {
+                  productTriggerRef.current = trigger
+                  setSelectedProduct(product)
+                }}
+              />
               <div className="results-heading">
                 <h3>
                   {selectedCategory === 'Todos'
@@ -342,6 +400,8 @@ function App() {
                       key={product.id}
                       product={product}
                       quantity={cart[product.id] ?? 0}
+                      favorite={favorites.ids.includes(product.id)}
+                      onToggleFavorite={toggleFavorite}
                       onAdd={addToCart}
                       onOpenDetails={(product, trigger) => {
                         productTriggerRef.current = trigger
@@ -359,8 +419,9 @@ function App() {
                   </span>
                   <h3>Nenhum prato encontrado</h3>
                   <p>
-                    Tente buscar por outro nome ou escolha uma categoria
-                    diferente.
+                    {selectedCategory === 'Favoritos'
+                      ? 'Adicione produtos aos favoritos para vê-los aqui.'
+                      : 'Tente buscar por outro nome ou escolha uma categoria diferente.'}
                   </p>
                   <button
                     className="text-button"
@@ -444,10 +505,13 @@ function App() {
             setConfirmedOrder(order)
           }}
         />
+        {favorites.error && (
+          <p className="preference-error" role="alert">{favorites.error}</p>
+        )}
       </main>
 
       <footer className="site-footer">
-        <span>Uma experiência de cardápio em desenvolvimento.</span>
+        <span>Saborê — uma experiência de cardápio em desenvolvimento.</span>
         <span>Dados e imagens de demonstração.</span>
       </footer>
 
