@@ -483,8 +483,11 @@
 }
 
 .category-chip {
+  display: inline-flex;
   min-height: 44px;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
   padding: 0 14px;
   border: 1px solid var(--color-line);
   border-radius: 999px;
@@ -497,6 +500,23 @@
     color 160ms ease,
     border-color 160ms ease,
     background-color 160ms ease;
+}
+
+.favorite-count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--color-white);
+  background: var(--color-accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.category-chip-active .favorite-count {
+  color: var(--color-ink);
+  background: var(--color-white);
 }
 
 .category-chip:hover {
