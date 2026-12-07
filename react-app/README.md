@@ -1,33 +1,33 @@
-# React + Vite
+# Saborê — aplicação React
 
-## Estado da demonstração
+Aplicação principal do desafio Proceyed, construída com React 19, Vite 8,
+JavaScript ES6+, CSS e Lucide React.
 
-O cardápio usa dados fictícios locais. A identificação do cliente e a
-confirmação são simuladas pelo serviço `src/services/orderService.js`: não há
-API, pagamento ou entrega real. Use apenas dados fictícios no formulário.
-Os pedidos e comprovantes simulados ficam no LocalStorage do navegador, com
-preços registrados no momento da compra. Eles só estão disponíveis nesse
-navegador e endereço e podem ser apagados ao limpar seus dados. O armazenamento
-não é protegido: outras pessoas com acesso ao dispositivo podem ler os dados.
-Use somente dados fictícios. O carrinho continua apenas em memória e é perdido
-ao recarregar a página. Se não for possível ler ou salvar o histórico, a
-aplicação informa o problema e não confirma o pedido.
+## Executar
 
-Para executar, use `npm install` e depois `npm run dev` na pasta `react-app`.
-Para verificar o código, execute `npm run lint` e `npm run build`.
-Para testar o serviço simulado, execute `node --test src/services/orderService.test.js`.
+Pré-requisito: Node.js 20.19+ ou 22.12+.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```sh
+npm install
+npm run dev
+```
 
-Currently, two official plugins are available:
+## Validar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm run lint
+npm run build
+node --test src/services/*.test.js
+```
 
-## React Compiler
+## Dados e persistência
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Produtos, clientes e pedidos são fictícios.
+- O carrinho fica apenas em memória e é perdido ao recarregar.
+- Pedidos e favoritos são salvos no LocalStorage deste navegador.
+- Use somente dados fictícios; o LocalStorage não protege informações pessoais.
+- Falhas de leitura ou gravação são informadas e não apagam o estado atual.
+- Não há API, pagamento, entrega ou autenticação real.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O README principal contém a arquitetura completa, créditos, decisões de UX,
+limitações e demonstrações: [../README.md](../README.md).
