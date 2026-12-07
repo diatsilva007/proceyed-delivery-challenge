@@ -12,6 +12,7 @@
   const cartTotal = document.querySelector('#cart-total')
   const cartFeedback = document.querySelector('#cart-feedback')
   const cartTitle = document.querySelector('#cart-title')
+  const CART_STORAGE_KEY = 'proceyed-menu-cart'
 
   const products = window.menuProducts
   const validProducts =
@@ -36,7 +37,42 @@
   }
 
   const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-  const cart = new Map()
+  function readSavedCart() {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY)
+      if (saved === null) return new Map()
+
+      const entries = JSON.parse(saved)
+      const valid = Array.isArray(entries) && entries.every(([id, quantity]) => {
+        const product = products.find((entry) => entry.id === id)
+        return product?.available && Number.isInteger(quantity) && quantity > 0
+      })
+      if (!valid) throw new Error('Conteúdo inválido')
+
+      return new Map(entries)
+    } catch (error) {
+      console.error('Não foi possível restaurar o carrinho salvo:', error)
+      cartFeedback.textContent = 'O carrinho salvo não pôde ser restaurado. Um carrinho vazio foi iniciado.'
+      return new Map()
+    }
+  }
+
+  function saveCart() {
+    try {
+      if (cart.size === 0) {
+        localStorage.removeItem(CART_STORAGE_KEY)
+      } else {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify([...cart]))
+      }
+      return true
+    } catch (error) {
+      console.error('Não foi possível salvar o carrinho:', error)
+      cartFeedback.textContent = 'Seu pedido continua nesta página, mas não pôde ser salvo neste navegador.'
+      return false
+    }
+  }
+
+  const cart = readSavedCart()
   let selectedCategory = 'Todos'
 
   function element(tag, className, text) {
@@ -103,7 +139,9 @@
     addButton.addEventListener('click', () => {
       cart.set(product.id, (cart.get(product.id) || 0) + 1)
       renderCart()
-      cartFeedback.textContent = `${product.name}: ${cart.get(product.id)} no pedido.`
+      if (saveCart()) {
+        cartFeedback.textContent = `${product.name}: ${cart.get(product.id)} no pedido.`
+      }
     })
     content.append(titleRow, element('p', '', product.description), addButton)
     article.append(imageWrap, content)
@@ -189,6 +227,7 @@
     }
 
     renderCart()
+    saveCart()
     const replacement = [...cartItems.querySelectorAll('button[data-action]')].find(
       (entry) => entry.dataset.id === product.id && entry.dataset.action === action,
     )
