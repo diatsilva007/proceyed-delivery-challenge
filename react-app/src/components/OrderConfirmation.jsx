@@ -8,7 +8,10 @@ function OrderConfirmation({ order, formatCurrency, onClose, isNew }) {
   }, [])
 
   return (
-    <section className="checkout-section" aria-labelledby="confirmation-title">
+    <section
+      className="checkout-section confirmation-section"
+      aria-labelledby="confirmation-title"
+    >
       <h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>
         {isNew ? 'Pedido simulado confirmado' : 'Detalhes do pedido simulado'}
       </h2>
@@ -37,7 +40,18 @@ function OrderConfirmation({ order, formatCurrency, onClose, isNew }) {
           <strong>{formatCurrency(order.total)}</strong>
         </div>
       </div>
-      <button className="text-button" type="button" onClick={onClose}>Voltar ao cardápio</button>
+      <div className="receipt-actions print-hidden">
+        <button
+          className="add-button"
+          type="button"
+          onClick={() => window.print()}
+        >
+          Imprimir comprovante
+        </button>
+        <button className="text-button" type="button" onClick={onClose}>
+          Voltar ao cardápio
+        </button>
+      </div>
     </section>
   )
 }
