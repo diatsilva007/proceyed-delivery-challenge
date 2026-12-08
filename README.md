@@ -13,6 +13,10 @@ e o andamento em [docs/STATUS.md](docs/STATUS.md).
 O projeto utiliza o plano Hobby gratuito da Vercel e redeploya automaticamente
 a partir da branch `main`.
 
+As páginas incluem Open Graph, Twitter Card, imagem social, canonical,
+Schema.org, `robots.txt` e `sitemap.xml`, otimizando prévias no WhatsApp,
+LinkedIn, Slack e outras plataformas.
+
 ## Entregáveis
 
 ### React

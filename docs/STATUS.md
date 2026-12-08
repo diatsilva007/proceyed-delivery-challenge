@@ -59,6 +59,10 @@ cada etapa. A especificação oficial permanece em
 - [x] Configuração da Vercel preparada para publicar React em `/` e o cardápio
   HTML independente em `/menu-html-js/`.
 - [x] Deploy gratuito concluído na Vercel: React e HTML publicados e testados.
+- [x] Metadados SEO e de compartilhamento concluídos nas duas páginas:
+  canonical, Open Graph, Twitter Card, Schema.org, robots e sitemap.
+- [x] Imagem social própria do Saborê adicionada para prévias em WhatsApp,
+  LinkedIn, Slack e outras plataformas.
 
 ## Pendente
 
@@ -140,6 +144,8 @@ permanece fora desta entrega porque nenhuma API foi fornecida.
 - Produção — `https://sabore-brown.vercel.app/` respondeu 200, carregou 6
   produtos e atualizou favoritos; `/menu-html-js/` respondeu 200 e restaurou o
   carrinho após recarga.
+- Metadados — build final verificará as tags e a imagem social em ambas as
+  páginas; `robots.txt` e `sitemap.xml` serão servidos na raiz pública.
 - Leitor de tela — a árvore exposta pelo navegador foi inspecionada com os
   principais controles identificados; a ativação do Narrador foi bloqueada pelo
   Windows por exigir elevação.
